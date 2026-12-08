@@ -1,0 +1,1903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Behind the Screens, Asian American Subgroups Across Tech-Related Fields</title>
+<meta name="description" content="Education, income, tech jobs, tech pay and degree data for Asian American subgroups, shown next to the combined Asian American figures.">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1c2330;
+    --muted: #535c6b;
+    --line: #d5dae1;
+    --paper: #ffffff;
+    --tint: #eef2f7;
+    --us: #6f7887;
+    --combined: #1f3d63;
+    --sub: #4f7cb0;
+    --pop: #b9cce2;
+    --pop-edge: #4f74a3;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, "Bitstream Charter", Georgia, serif;
+    --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 47rem; margin: 0 auto; padding: 0 1.25rem; }
+  .wide { max-width: 60rem; }
+
+  a { color: var(--combined); text-underline-offset: 0.15em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid #b0470b; outline-offset: 2px; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 10;
+    background: var(--ink); color: #fff; padding: 0.6rem 1rem; border-radius: 4px;
+    font-family: var(--sans); font-weight: 600;
+  }
+  .skip:focus { top: 1rem; color: #fff; }
+
+  /* Header */
+  .site-header {
+    border-top: 6px solid var(--combined);
+    border-bottom: 1px solid var(--line);
+    padding: 3rem 0 2rem;
+  }
+  .site-header h1 {
+    margin: 0; font-family: var(--sans); font-weight: 700;
+    font-size: clamp(2.4rem, 8vw, 3.75rem); line-height: 1.02; letter-spacing: -0.025em;
+  }
+  .subtitle {
+    margin: 0.6rem 0 0; font-family: var(--sans);
+    font-size: clamp(1.1rem, 3.4vw, 1.4rem); font-weight: 500; line-height: 1.3;
+  }
+  .byline { margin: 1.25rem 0 0; font-family: var(--sans); font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+
+  /* Text */
+  main { padding-bottom: 3rem; }
+  .intro { font-size: 1.2rem; line-height: 1.65; margin: 2rem 0 0; }
+  h2 {
+    font-family: var(--sans); font-size: 1.5rem; font-weight: 650; line-height: 1.25;
+    letter-spacing: -0.01em; margin: 3.5rem 0 0.5rem; scroll-margin-top: 1rem;
+  }
+  h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 650; margin: 1.5rem 0 0.25rem; }
+  p { margin: 0.75rem 0; }
+  .lede { margin-top: 0.25rem; }
+
+  .toc {
+    margin: 2rem 0 0; padding: 1rem 1.25rem; background: var(--tint); border-radius: 8px;
+    font-family: var(--sans); font-size: 0.95rem;
+  }
+  .toc h2 { font-size: 1rem; margin: 0 0 0.4rem; }
+  .toc ol { margin: 0; padding-left: 1.3rem; columns: 2 15rem; column-gap: 2rem; }
+  .toc li { margin: 0.2rem 0; break-inside: avoid; }
+
+  .takeaways { padding-left: 1.2rem; }
+  .takeaways li { margin: 0.45rem 0; }
+
+  /* Controls */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: flex-end;
+    margin: 1.25rem 0 0.75rem; font-family: var(--sans);
+  }
+  .ctl-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.3rem; }
+  .seg { display: inline-flex; border: 1px solid var(--combined); border-radius: 6px; overflow: hidden; }
+  .seg button {
+    font: inherit; font-size: 0.95rem; line-height: 1.2; padding: 0.6rem 0.9rem; cursor: pointer;
+    background: var(--paper); color: var(--combined); border: 0; min-height: 44px;
+  }
+  .seg button + button { border-left: 1px solid var(--combined); }
+  .seg button[aria-pressed="true"] { background: var(--combined); color: #fff; font-weight: 650; }
+  .seg button:hover { text-decoration: underline; }
+
+  /* Charts */
+  .chart { margin: 0; padding: 1.1rem 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 8px; font-family: var(--sans); }
+  .chart figcaption { margin-bottom: 0.75rem; }
+  .chart-title { display: block; font-size: 1.05rem; font-weight: 650; line-height: 1.3; }
+  .chart-sub { display: block; font-size: 0.9rem; color: var(--muted); line-height: 1.4; margin-top: 0.15rem; }
+
+  .legend {
+    list-style: none; margin: 0 0 0.9rem; padding: 0; display: flex; flex-wrap: wrap;
+    gap: 0.35rem 1.1rem; font-size: 0.85rem; color: var(--muted); line-height: 1.35;
+  }
+  .legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .sw { display: inline-block; width: 1.1rem; height: 0.75rem; flex: none; }
+  .sw.dash { width: 0.6rem; height: 1rem; border-left: 2px dashed var(--ink); margin-left: 0.4rem; }
+  .sw.moe { width: 1.1rem; height: 0.6rem; border: solid var(--ink); border-width: 0 2px; position: relative; }
+  .sw.moe::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--ink); }
+
+  .bars {
+    --valspace: 4.4em;
+    display: grid; grid-template-columns: minmax(6.75rem, 11rem) minmax(0, 1fr);
+    column-gap: 0.75rem; font-size: 0.9rem;
+  }
+  .lab { grid-column: 1; align-self: center; text-align: right; line-height: 1.25; padding: 0.3rem 0; }
+  .lab.ref-lab { font-weight: 650; }
+  .track {
+    grid-column: 2; position: relative; display: flex; flex-direction: column;
+    justify-content: center; gap: 0.2rem; padding: 0.3rem var(--valspace) 0.3rem 0;
+  }
+  .scale { position: relative; width: 100%; height: 1.05rem; }
+  .pairs .scale { height: 0.85rem; }
+  .pairs .track { gap: 0.3rem; }
+  .pairs .lab, .pairs .track { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; min-width: 2px; border-radius: 0 2px 2px 0; }
+  .moe-bar {
+    position: absolute; top: 50%; height: 0.6rem; transform: translateY(-50%); z-index: 2;
+    border: solid var(--ink); border-width: 0 2px;
+  }
+  .moe-bar::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px solid var(--ink); transform: translateY(-50%); }
+  .val {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+    margin-left: 0.3rem; padding: 0 0.2rem; background: #fff; border-radius: 2px;
+    white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 0.85rem; line-height: 1.2;
+  }
+  .mark { font-weight: 700; }
+  .bars[data-format="dollars"] { --valspace: 5.8em; }
+  .bars[data-format="count"] { --valspace: 4.2em; }
+  .bars.pairs { --valspace: 3.6em; }
+
+  .us { background: var(--us); }
+  .combined { background: var(--combined); }
+  .sub { background: var(--sub); }
+  .small {
+    background: repeating-linear-gradient(135deg, var(--sub) 0 2px, #fff 2px 5px);
+    box-shadow: inset 0 0 0 1.5px var(--sub);
+  }
+  .pop { background: var(--pop); box-shadow: inset 0 0 0 1.5px var(--pop-edge); }
+  .stem { background: var(--combined); }
+
+  .sep { grid-column: 1 / -1; border-top: 1px solid var(--line); margin: 0.4rem 0; }
+  .ref { grid-column: 2; position: relative; pointer-events: none; z-index: 1; }
+  .ref-line { position: absolute; top: 0; bottom: 0; margin-left: -1px; border-left: 2px dashed var(--ink); }
+
+  .chart-notes { font-family: var(--sans); font-size: 0.875rem; line-height: 1.55; color: var(--muted); margin-top: 0.75rem; }
+  .chart-notes p { margin: 0.4rem 0; }
+  .missing { font-family: var(--sans); font-size: 0.95rem; line-height: 1.55; margin-top: 0.25rem; }
+
+  /* Scatter */
+  .scatter-box { width: 100%; }
+  .scatter-box svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .scatter-box text { font-family: var(--sans); fill: var(--ink); }
+  .axis-label { font-size: 13px; font-weight: 600; }
+  .tick text { font-size: 12px; fill: var(--muted); }
+  .tick line { stroke: var(--line); }
+  .pt-label { font-size: 12px; }
+  details.alt { margin-top: 0.75rem; font-family: var(--sans); font-size: 0.9rem; }
+  details.alt summary, details.bio summary { cursor: pointer; font-weight: 600; color: var(--combined); }
+
+  /* Tables */
+  .table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 0.75rem; }
+  .table-scroll:focus-visible { outline-offset: 0; }
+  .table-scroll.tall { max-height: 34rem; }
+  @media (min-width: 64rem) { .breakout { margin-left: -6.5rem; margin-right: -6.5rem; } }
+  table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.875rem; line-height: 1.4; }
+  caption { text-align: left; font-weight: 650; font-size: 0.95rem; padding: 0.75rem 0.75rem 0.25rem; }
+  th, td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+  thead th { background: var(--tint); font-weight: 650; position: sticky; top: 0; z-index: 1; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #f8f9fb; }
+  tbody th { font-weight: 600; }
+  .sort-btn {
+    font: inherit; font-weight: 650; background: none; border: 0; padding: 0.15rem 0.1rem; cursor: pointer;
+    color: var(--ink); display: inline-flex; gap: 0.3rem; align-items: center; min-height: 32px;
+  }
+  .sort-btn:hover { text-decoration: underline; }
+  .sort-ind { font-size: 0.75rem; color: var(--muted); }
+  .srcs { color: var(--muted); font-size: 0.8rem; }
+  .status { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; border: 1px solid; }
+  .st-has { background: #e3f0e6; border-color: #2f6b3d; color: #1f4a29; }
+  .st-counted { background: #fdf1d8; border-color: #8a5a00; color: #5c3c00; }
+  .st-none { background: #f1f2f4; border-color: #5c6370; color: #343a44; }
+  .st-not { background: #f6e6ea; border-color: #8c2f45; color: #5e1d2d; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; font-family: var(--sans); margin: 1rem 0 0.25rem; }
+  .filters label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
+  .filters input, .filters select {
+    font: inherit; font-size: 0.95rem; padding: 0.5rem 0.6rem; border: 1px solid #6f7887; border-radius: 6px;
+    background: #fff; color: var(--ink); min-height: 44px; min-width: 12rem;
+  }
+  .count-line { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); margin: 0.5rem 0 0; }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.6rem; margin: 1rem 0 0; font-family: var(--sans); list-style: none; padding: 0; }
+  .stat-row li { border: 1px solid var(--line); border-radius: 8px; padding: 0.7rem 0.8rem; }
+  .stat-row strong { display: block; font-size: 1.5rem; line-height: 1.1; }
+  .stat-row span { font-size: 0.85rem; color: var(--muted); line-height: 1.35; display: block; margin-top: 0.2rem; }
+
+  /* Backgrounds */
+  .bios { margin-top: 1rem; border-top: 1px solid var(--line); }
+  details.bio { border-bottom: 1px solid var(--line); padding: 0.2rem 0; }
+  details.bio summary { padding: 0.55rem 0; font-family: var(--sans); font-size: 1rem; min-height: 44px; display: list-item; }
+  details.bio p { margin: 0.2rem 0 0.75rem; }
+  .bio-src { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+
+  .limits li { margin: 0.6rem 0; }
+  .method { font-family: var(--sans); font-size: 0.9rem; line-height: 1.6; background: var(--tint); border-radius: 8px; padding: 0.9rem 1.1rem; margin-top: 1rem; }
+  .method h3 { margin-top: 0; }
+
+  /* Sources */
+  .sources { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .sources li {
+    display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: 0.5rem;
+    padding: 0.8rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem;
+  }
+  .sources li:last-child { border-bottom: 1px solid var(--line); }
+  .sources li:target { background: var(--tint); }
+  .sid { font-family: var(--sans); font-weight: 650; font-size: 0.9rem; color: var(--muted); padding-top: 0.15rem; }
+  .src-title { font-weight: 600; overflow-wrap: anywhere; }
+  .src-meta, .src-use { display: block; font-family: var(--sans); font-size: 0.875rem; line-height: 1.5; margin-top: 0.2rem; }
+  .src-use { color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; font-family: var(--sans); font-size: 0.875rem; color: var(--muted); line-height: 1.55; }
+  footer p { margin: 0.4rem 0; }
+  .top-link { font-family: var(--sans); font-size: 0.875rem; margin-top: 1rem; }
+
+  @media (max-width: 34rem) {
+    body { font-size: 1rem; }
+    .wrap { padding: 0 1rem; }
+    .site-header { padding: 2.25rem 0 1.5rem; }
+    .intro { font-size: 1.1rem; }
+    h2 { font-size: 1.3rem; margin-top: 2.75rem; }
+    .controls { flex-direction: column; align-items: stretch; }
+    .seg { display: flex; }
+    .seg button { flex: 1; }
+    .chart { padding: 0.9rem 0.7rem 1rem; }
+    .bars { grid-template-columns: minmax(5.5rem, 6.75rem) minmax(0, 1fr); column-gap: 0.5rem; font-size: 0.875rem; --valspace: 4.2em; }
+    .val { font-size: 0.8rem; padding: 0 0.15rem; margin-left: 0.2rem; }
+    .bars[data-format="dollars"] { --valspace: 5.2em; }
+    .bars.pairs { --valspace: 3.3em; }
+    .filters input, .filters select { min-width: 0; width: 100%; }
+    .filters > div { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <h1>Behind the Screens</h1>
+    <p class="subtitle">Asian American Subgroups Across Tech-Related Fields</p>
+    <p class="byline">A student project for CSE 194, Race, Gender and Computing, UC San Diego, Fall 2026</p>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <p class="intro">Reports on education, income and jobs, including jobs in tech, usually list Asian Americans as a single group. That one figure combines people whose families come from many different countries, and it can hide large differences between them. This site shows the figures for each subgroup first, with the combined figure next to them, using published data and our own calculations from Census Bureau microdata.</p>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#takeaways-h">What the data shows</a></li>
+      <li><a href="#groups-h">Education and income</a></li>
+      <li><a href="#scatter-h">Degrees compared with income</a></li>
+      <li><a href="#tech-h">Tech jobs and tech pay</a></li>
+      <li><a href="#stem-h">Advanced STEM degrees</a></li>
+      <li><a href="#uc-h">University of California degrees</a></li>
+      <li><a href="#why-h">Why the groups get combined</a></li>
+      <li><a href="#bios-h">Background on each group</a></li>
+      <li><a href="#coverage-h">Which groups have data</a></li>
+      <li><a href="#limits-h">Limits of the data</a></li>
+      <li><a href="#table-h">Full data table</a></li>
+      <li><a href="#sources-h">Sources</a></li>
+      <li><a href="#about-h">About, updates and AI use</a></li>
+    </ol>
+  </nav>
+
+  <section aria-labelledby="takeaways-h">
+    <h2 id="takeaways-h">What the data shows</h2>
+    <ul class="takeaways" id="takeaways"></ul>
+  </section>
+
+  <!-- ============ Chart 1 ============ -->
+  <section aria-labelledby="groups-h">
+    <h2 id="groups-h">Education and income by subgroup</h2>
+    <p class="lede">Each bar is one subgroup. Choose a measure, or switch to the combined view to see the single figure most reports use.</p>
+
+    <div class="controls">
+      <div>
+        <span class="ctl-label" id="g-measure-l">Measure</span>
+        <div class="seg" role="group" aria-labelledby="g-measure-l">
+          <button type="button" data-chart="groups" data-measure="degree" aria-pressed="true">Bachelor’s degree</button>
+          <button type="button" data-chart="groups" data-measure="income" aria-pressed="false">Household income</button>
+        </div>
+      </div>
+      <div>
+        <span class="ctl-label" id="g-view-l">View</span>
+        <div class="seg" role="group" aria-labelledby="g-view-l">
+          <button type="button" data-chart="groups" data-view="split" aria-pressed="true">By subgroup</button>
+          <button type="button" data-chart="groups" data-view="combined" aria-pressed="false">Combined</button>
+        </div>
+      </div>
+    </div>
+
+    <figure class="chart" aria-labelledby="groups-title" aria-describedby="groups-sub">
+      <figcaption>
+        <span class="chart-title" id="groups-title"></span>
+        <span class="chart-sub" id="groups-sub"></span>
+      </figcaption>
+      <ul class="legend" aria-label="Chart key">
+        <li><span class="sw us" aria-hidden="true"></span><span>All U.S.</span></li>
+        <li><span class="sw combined" aria-hidden="true"></span><span>Asian American, combined</span></li>
+        <li data-split-only="groups"><span class="sw sub" aria-hidden="true"></span><span>Subgroup</span></li>
+        <li data-split-only="groups"><span class="sw small" aria-hidden="true"></span><span>Subgroup under <span data-fill="threshold"></span> people</span></li>
+        <li><span class="sw dash" aria-hidden="true"></span><span>Dashed line marks the combined Asian American figure</span></li>
+      </ul>
+      <div class="bars" id="groups-bars"></div>
+    </figure>
+    <p class="sr-only" id="groups-status" aria-live="polite"></p>
+    <div class="chart-notes" id="groups-notes"></div>
+    <h3>Groups with no figure for this measure</h3>
+    <p class="missing" id="groups-missing"></p>
+  </section>
+
+  <!-- ============ Scatter ============ -->
+  <section aria-labelledby="scatter-h">
+    <h2 id="scatter-h">Degrees compared with income</h2>
+    <p class="lede">Each dot is one subgroup, placed by its bachelor’s degree rate and its median household income. The dashed lines cross at the combined Asian American figures, so a dot in the lower left is below the combined figure on both.</p>
+    <figure class="chart">
+      <figcaption>
+        <span class="chart-title" id="scatter-title">Bachelor’s degree rate and median household income, by subgroup</span>
+        <span class="chart-sub">Groups with both figures from the same sources as the chart above</span>
+      </figcaption>
+      <ul class="legend" aria-label="Chart key">
+        <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#4f7cb0"/></svg><span>Subgroup</span></li>
+        <li><svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="#1f3d63" transform="rotate(45 7 7)"/></svg><span>Asian American, combined</span></li>
+        <li><svg width="14" height="14" aria-hidden="true"><rect x="2" y="2" width="10" height="10" fill="#6f7887"/></svg><span>All U.S.</span></li>
+      </ul>
+      <div class="scatter-box" id="scatter"></div>
+      <details class="alt">
+        <summary>Show the plotted values as a table</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scatter plot values">
+          <table id="scatter-table"></table>
+        </div>
+      </details>
+    </figure>
+    <div class="chart-notes" id="scatter-notes"></div>
+  </section>
+
+  <!-- ============ Tech ============ -->
+  <section aria-labelledby="tech-h">
+    <h2 id="tech-h">Tech jobs and tech pay</h2>
+    <p class="lede">Every published figure we found on tech jobs reports Asian workers as one group, so we calculated these ourselves from the Census Bureau’s American Community Survey microdata for 2019 to 2023. “Computer jobs” means computer occupations such as software developers, programmers, systems analysts, IT support and network administrators.</p>
+
+    <div class="controls">
+      <div>
+        <span class="ctl-label" id="t-measure-l">Measure</span>
+        <div class="seg" role="group" aria-labelledby="t-measure-l">
+          <button type="button" data-chart="tech" data-measure="share" aria-pressed="true">Share in computer jobs</button>
+          <button type="button" data-chart="tech" data-measure="pay" aria-pressed="false">Pay in computer jobs</button>
+        </div>
+      </div>
+      <div>
+        <span class="ctl-label" id="t-view-l">View</span>
+        <div class="seg" role="group" aria-labelledby="t-view-l">
+          <button type="button" data-chart="tech" data-view="split" aria-pressed="true">By subgroup</button>
+          <button type="button" data-chart="tech" data-view="combined" aria-pressed="false">Combined</button>
+        </div>
+      </div>
+    </div>
+
+    <figure class="chart" aria-labelledby="tech-title" aria-describedby="tech-sub">
+      <figcaption>
+        <span class="chart-title" id="tech-title"></span>
+        <span class="chart-sub" id="tech-sub"></span>
+      </figcaption>
+      <ul class="legend" aria-label="Chart key">
+        <li><span class="sw us" aria-hidden="true"></span><span>All U.S.</span></li>
+        <li><span class="sw combined" aria-hidden="true"></span><span>Asian American, combined</span></li>
+        <li data-split-only="tech"><span class="sw sub" aria-hidden="true"></span><span>Subgroup</span></li>
+        <li data-split-only="tech"><span class="sw moe" aria-hidden="true"></span><span>Margin of error (90%)</span></li>
+        <li><span class="sw dash" aria-hidden="true"></span><span>Dashed line marks the combined Asian American figure</span></li>
+      </ul>
+      <div class="bars" id="tech-bars"></div>
+    </figure>
+    <p class="sr-only" id="tech-status" aria-live="polite"></p>
+    <div class="chart-notes" id="tech-notes"></div>
+    <h3>Groups with no reliable figure for this measure</h3>
+    <p class="missing" id="tech-missing"></p>
+
+    <h3 id="techshare-h">Who makes up Asian American computer workers</h3>
+    <p>Each group’s share of all employed Asian Americans, shown next to its share of Asian Americans who work in computer jobs.</p>
+    <figure class="chart" aria-labelledby="techshare-title">
+      <figcaption>
+        <span class="chart-title" id="techshare-title">Share of Asian American workers and share of Asian American computer workers, 2019–2023</span>
+        <span class="chart-sub">Each of the two shares adds up to 100% across the groups shown</span>
+      </figcaption>
+      <ul class="legend" aria-label="Chart key">
+        <li><span class="sw pop" aria-hidden="true"></span><span>Share of employed Asian Americans</span></li>
+        <li><span class="sw stem" aria-hidden="true"></span><span>Share of Asian Americans in computer jobs</span></li>
+      </ul>
+      <div class="bars pairs" id="techshare-bars"></div>
+    </figure>
+    <div class="chart-notes" id="techshare-notes"></div>
+
+    <div class="method">
+      <h3>How we calculated the tech figures</h3>
+      <p>We used the 2019–2023 American Community Survey 5-year Public Use Microdata Sample (<a href="#s13">S13</a>), which has about 488,000 records for employed Asian Americans. We counted civilian workers ages 16 and older. Computer jobs are Census occupation codes 1005 to 1108, the computer occupations in the federal Standard Occupational Classification. Pay is the median wage and salary income of people in computer jobs who worked full time (35 or more hours a week) for at least 50 weeks, adjusted to 2023 dollars.</p>
+      <p>Subgroups use the Census detailed race codes for people who reported one Asian group only, which is different from Pew’s method for the largest groups (<a href="#s4">S4</a>). Margins of error use the Census replicate weights. We leave out a share when its margin of error is very large compared with the estimate, and a pay figure when fewer than 50 full-time workers in the sample hold computer jobs.</p>
+    </div>
+  </section>
+
+  <!-- ============ STEM ============ -->
+  <section aria-labelledby="stem-h">
+    <h2 id="stem-h">Who holds advanced STEM degrees</h2>
+    <p class="lede">Each group’s share of the U.S. Asian population, shown next to its share of Asian Americans who hold an advanced degree in a STEM field.</p>
+    <figure class="chart" aria-labelledby="stem-title">
+      <figcaption>
+        <span class="chart-title" id="stem-title">Share of the Asian American population and share of advanced STEM degree holders, <span data-fill="stemYear"></span></span>
+        <span class="chart-sub">Each of the two shares adds up to 100% across the groups shown</span>
+      </figcaption>
+      <ul class="legend" aria-label="Chart key">
+        <li><span class="sw pop" aria-hidden="true"></span><span>Share of the U.S. Asian population</span></li>
+        <li><span class="sw stem" aria-hidden="true"></span><span>Share of Asian Americans with an advanced STEM degree</span></li>
+      </ul>
+      <div class="bars pairs" id="stem-bars"></div>
+    </figure>
+    <div class="chart-notes">
+      <p>This chart counts master’s and PhD degrees only, in computer, math, engineering and science fields. Bachelor’s degrees are not included (<a href="#s8">S8</a>).</p>
+      <p>When bachelor’s degrees are included, Chinese and Indian Americans are <span data-fill="bachChineseIndian"></span> of Asian American STEM degree holders, and Filipino and Vietnamese Americans are <span data-fill="bachFilipinoVietnamese"></span> (<a href="#s8">S8</a>).</p>
+      <p>“Other groups” covers everyone outside the six largest groups, and its population share is the remainder after those six. Population shares are from Pew Research Center (<a href="#s1">S1</a>). Degree shares are from Vinluan and Kraus, based on the 2023 Current Population Survey (<a href="#s8">S8</a>).</p>
+    </div>
+  </section>
+
+  <!-- ============ UC ============ -->
+  <section aria-labelledby="uc-h">
+    <h2 id="uc-h">University of California degrees</h2>
+    <p class="lede">The UC system publishes degrees by major and race, and it separately publishes degrees by detailed Asian subgroup. It does not publish both at once, so we cannot show which subgroups earn UC computer science or engineering degrees.</p>
+
+    <h3 id="ucdisc-h">Asian American students’ share of UC bachelor’s degrees, by field</h3>
+    <figure class="chart" aria-labelledby="ucdisc-title">
+      <figcaption>
+        <span class="chart-title" id="ucdisc-title"></span>
+        <span class="chart-sub">All UC campuses, Asian American students combined</span>
+      </figcaption>
+      <ul class="legend" aria-label="Chart key">
+        <li><span class="sw sub" aria-hidden="true"></span><span>Field of study</span></li>
+        <li><span class="sw combined" aria-hidden="true"></span><span>All fields</span></li>
+        <li><span class="sw dash" aria-hidden="true"></span><span>Dashed line marks the share across all fields</span></li>
+      </ul>
+      <div class="bars" id="ucdisc-bars"></div>
+    </figure>
+    <div class="chart-notes" id="ucdisc-notes"></div>
+
+    <h3 id="ucsub-h">UC bachelor’s degrees by Asian subgroup</h3>
+    <figure class="chart" aria-labelledby="ucsub-title">
+      <figcaption>
+        <span class="chart-title" id="ucsub-title"></span>
+        <span class="chart-sub">All UC campuses, all majors combined. A student who chose more than one group is counted in each.</span>
+      </figcaption>
+      <div class="bars" id="ucsub-bars" data-format="count"></div>
+    </figure>
+    <div class="chart-notes" id="ucsub-notes"></div>
+  </section>
+
+  <!-- ============ Why ============ -->
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why the groups get combined</h2>
+    <p>Federal standards for race data define Asian as one of a few broad minimum categories, and many surveys and reports publish results only at that level. Smaller groups also have few people in any single year of survey data, which makes their estimates less reliable. Pew Research Center handles this by pooling three years of American Community Survey data, 2021 to 2023, for its group fact sheets (<a href="#s2">S2</a>, <a href="#s4">S4</a>). Regular reports on jobs tend to stay broader. The Bureau of Labor Statistics reports only the largest Asian groups separately and places the rest in an Other Asian category (<a href="#s6">S6</a>), and the tech and STEM job figures we found, from the Bureau of Labor Statistics, Pew Research Center and the National Science Board, report Asian workers as one group (<a href="#s7">S7</a>, <a href="#s9">S9</a>, <a href="#s10">S10</a>). That is why we built the tech figures on this page ourselves.</p>
+    <p>A combined figure puts everyone in one pool, so the largest groups shape it the most. Groups outside the six largest make up <span data-fill="otherPopShare"></span> of the Asian American population (<a href="#s1">S1</a>). Among the groups on this page, bachelor’s degree rates run from <span data-fill="degreeLow"></span> to <span data-fill="degreeHigh"></span>, compared with <span data-fill="degreeCombined"></span> for Asian Americans combined. Median household income runs from <span data-fill="incomeLow"></span> to <span data-fill="incomeHigh"></span>, compared with <span data-fill="incomeCombined"></span> combined (<a href="#s1">S1</a>, <a href="#s2">S2</a>, <a href="#s5">S5</a>). In tech, the share of workers in computer jobs runs from <span data-fill="techLow"></span> to <span data-fill="techHigh"></span>, compared with <span data-fill="techCombined"></span> combined (<a href="#s13">S13</a>). The combined number describes Asian Americans as a whole, and it can sit far from the figure for any one group.</p>
+  </section>
+
+  <!-- ============ Backgrounds ============ -->
+  <section aria-labelledby="bios-h">
+    <h2 id="bios-h">Background on each group</h2>
+    <p class="lede">A short note on each group shown on this site, focused on how and when the group came to the United States and what that means for the numbers. Select a group to open its note.</p>
+    <div class="bios" id="bios"></div>
+  </section>
+
+  <!-- ============ Coverage ============ -->
+  <section aria-labelledby="coverage-h">
+    <h2 id="coverage-h">Which ethnic groups have data</h2>
+    <p class="lede">We searched for U.S. data on <span data-fill="coverageUnique"></span> ethnic groups from across Asia. Some groups live across borders and are listed under more than one region, for <span data-fill="coverageTotal"></span> entries in all. Most are never reported on their own, so their numbers are folded into a larger national group or an Other Asian category.</p>
+    <ul class="stat-row" id="coverage-stats"></ul>
+    <div class="filters">
+      <div>
+        <label for="cov-search">Search by name</label>
+        <input type="search" id="cov-search" autocomplete="off">
+      </div>
+      <div>
+        <label for="cov-region">Region</label>
+        <select id="cov-region"></select>
+      </div>
+      <div>
+        <label for="cov-status">What we found</label>
+        <select id="cov-status"></select>
+      </div>
+    </div>
+    <p class="count-line" id="cov-count" aria-live="polite"></p>
+    <div class="table-scroll tall" tabindex="0" role="region" aria-labelledby="cov-caption">
+      <table>
+        <caption id="cov-caption">Ethnic groups we searched for and what U.S. data exists</caption>
+        <thead><tr><th scope="col">Ethnic group</th><th scope="col">Region</th><th scope="col">What we found</th><th scope="col">Where it is counted</th></tr></thead>
+        <tbody id="cov-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ Limits ============ -->
+  <section aria-labelledby="limits-h">
+    <h2 id="limits-h">Limits of the data</h2>
+    <p class="lede">These numbers can show that subgroups differ. They cannot fully explain why, and each source has gaps worth knowing.</p>
+    <ul class="limits">
+      <li><strong>Surveys have margins of error.</strong> Every figure from the American Community Survey or the Current Population Survey is an estimate from a sample. Small groups have few people in the sample, so their estimates can be far off. Our tech chart shows these margins, and published sources usually do not.</li>
+      <li><strong>Sources define groups differently.</strong> Pew counts people who report Chinese, Filipino, Indian, Japanese, Korean, Taiwanese or Vietnamese origin alone or with another background, and everyone else by one origin only (<a href="#s4">S4</a>). Our tech figures count one origin only for every group. The Chinese figures leave out people who identify as Taiwanese alone. Sikh is a religion, not a country. Multiracial Asian Americans are hard to place in any one group.</li>
+      <li><strong>The years do not match.</strong> Pew uses 2021–2023, our tech figures use 2019–2023, the STEM degree study uses 2023, and the UC figures are from 2024–25 and 2025–26. Groups that came recently, such as Bhutanese and Burmese Americans, can change quickly from year to year.</li>
+      <li><strong>Household income is not personal pay.</strong> It depends on how many people in a home work and where they live. Many Asian Americans live in high-cost areas such as California, New York and Hawaii, where incomes and costs are both higher.</li>
+      <li><strong>A median hides the spread.</strong> A group with a high median can still have many people in poverty. Generation matters too. Pew reports that 59% of U.S.-born Vietnamese Americans have a bachelor’s degree, compared with 29% of Vietnamese immigrants (<a href="#s2">S2</a>).</li>
+      <li><strong>“Computer jobs” is a narrow definition.</strong> It covers computer occupations, not everyone who works at a tech company. Engineers, data-related roles in other categories, designers and tech sales workers are not included.</li>
+      <li><strong>Visa workers are included.</strong> The American Community Survey counts temporary workers on visas such as the H-1B, most of whom work in computer jobs and many of whom are from India (<a href="#s22">S22</a>, <a href="#s23">S23</a>). This raises the tech share for some groups and says less about people who grew up in the U.S.</li>
+      <li><strong>UC data has its own rules.</strong> UC counts a student in every group they chose, records ethnicity mostly at the time of application, and reports international students separately. Many smaller groups, such as Burmese, Nepalese and Mongolian students, have no box of their own and fall into Other Asian (<a href="#s14">S14</a>).</li>
+      <li><strong>Some Asian peoples are not counted as Asian.</strong> U.S. federal standards place people from West Asia under White, and since 2024 under Middle Eastern or North African, so they never appear in Asian American data. Many peoples within China, India, Burma and other countries have no separate data at all.</li>
+      <li><strong>Differences are not explanations.</strong> These figures do not show what causes the gaps. Immigration pathways, refugee history, discrimination, language and family resources all play a part, and the data here cannot separate them.</li>
+    </ul>
+  </section>
+
+  <!-- ============ Data table ============ -->
+  <section aria-labelledby="table-h">
+    <h2 id="table-h">Full data table</h2>
+    <p class="lede">Every subgroup figure on this site in one table. Select a column heading to sort. Source IDs link to the list below, and the same numbers are in the <a href="Behind_the_Screens_Data.xlsx">shared data spreadsheet</a> (Excel file).</p>
+    <div class="table-scroll tall breakout" tabindex="0" role="region" aria-labelledby="data-caption">
+      <table id="data-table">
+        <caption id="data-caption">Education, income, tech and UC figures by group</caption>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="chart-notes">
+      <p>A dash means no published or reliable figure. Tech figures are our calculation from 2019–2023 Census microdata (<a href="#s13">S13</a>), with the 90% margin of error after ±. UC degrees are bachelor’s degrees in 2024–25 (<a href="#s14">S14</a>).</p>
+    </div>
+  </section>
+
+  <!-- ============ Sources ============ -->
+  <section aria-labelledby="sources-h">
+    <h2 id="sources-h">Sources</h2>
+    <p class="lede">Source IDs match the project’s shared data spreadsheet. The line under each source says what it was used for.</p>
+    <ul class="sources" id="source-list"></ul>
+  </section>
+
+  <!-- ============ About ============ -->
+  <section aria-labelledby="about-h">
+    <h2 id="about-h">About, updates and AI use</h2>
+    <h3>How this builds on existing work</h3>
+    <p>Behind the Screens builds on public sources that already report some Asian American subgroups, mainly Pew Research Center’s fact sheets (<a href="#s2">S2</a>) and AAPI Data (<a href="#s5">S5</a>, <a href="#s12">S12</a>). Those sources do not report tech jobs or tech pay by subgroup, so this site adds three things. The first is our own estimates of computer jobs and pay for each subgroup from Census microdata, with margins of error (<a href="#s13">S13</a>). The second is University of California degree data next to the national figures (<a href="#s14">S14</a>, <a href="#s15">S15</a>). The third is a guide to the ethnic groups that have no separate U.S. data at all.</p>
+    <h3>Maintenance</h3>
+    <p>Last updated December 2026. The team may update the site when new Census or Pew data is released, but there is no fixed update schedule. To report an error or ask a question, open an issue on the project’s <a href="https://github.com/lnovilla8/Behind-The-Screens/issues">GitHub Issues page</a>.</p>
+    <h3>AI disclosure</h3>
+    <p>AI tools (Claude and ChatGPT) were used to support this project, including help writing and updating the website code, processing the Census and UC data, drafting text on the site, and preparing the presentation. All figures link to their original sources so they can be checked.</p>
+  </section>
+
+  <p class="top-link"><a href="#main">Back to top</a></p>
+  <noscript><p>The charts, tables and source list on this page need JavaScript turned on. The same data is in the shared spreadsheet.</p></noscript>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Behind the Screens is a student project for CSE 194, Race, Gender and Computing, at UC San Diego.</p>
+    <p>Data last updated <span data-fill="lastUpdated"></span>. Every number on this site comes from the project’s shared data spreadsheet, and corrections are welcome through <a href="https://github.com/lnovilla8/Behind-The-Screens/issues">GitHub Issues</a>. AI tools were used to support this work (<a href="#about-h">see the AI disclosure</a>).</p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   SITE DATA
+   Every number on this page comes from the shared spreadsheet
+   "Behind the Screens Data". To update the site, edit the values here.
+   - Percentages are decimals (0.56 shows as 56%).
+   - Use null for a figure that has not been published.
+   - Source IDs (S1, S2 ...) match the Sources tab and the sources list.
+   ===================================================================== */
+const SITE_DATA = {
+  lastUpdated: "December 2026",
+
+  // Groups below this population get a hatched bar (Subgroup Data tab, column D)
+  smallPopulationThreshold: 100000,
+
+  // Values from this source get a dagger in the chart
+  daggerSource: "S5",
+
+  /* ---------- Subgroup Data tab ---------- */
+  subgroupData: {
+    allUS: { name: "All U.S.", degree: 0.36, degreeSource: "S1", income: 75500, incomeSource: "S1" },
+    combined: { name: "Asian American, combined", population: 24210000, degree: 0.56, degreeSource: "S1", income: 105600, incomeSource: "S1" },
+    // population = Population (2023), source S3
+    // aloneOrInCombination = Pew counts people who report this origin alone
+    // or with another race or origin (true), or alone only (false), per S4
+    groups: [
+      { name: "Chinese",     region: "East Asia",      population: 5040000, aloneOrInCombination: true,  degree: 0.58, degreeSource: "S2", income: 102800, incomeSource: "S2" },
+      { name: "Indian",      region: "South Asia",     population: 4860000, aloneOrInCombination: true,  degree: 0.77, degreeSource: "S2", income: 151200, incomeSource: "S2" },
+      { name: "Filipino",    region: "Southeast Asia", population: 4240000, aloneOrInCombination: true,  degree: 0.50, degreeSource: "S2", income: 106400, incomeSource: "S2" },
+      { name: "Vietnamese",  region: "Southeast Asia", population: 2150000, aloneOrInCombination: true,  degree: 0.36, degreeSource: "S2", income: 86000,  incomeSource: "S2" },
+      { name: "Korean",      region: "East Asia",      population: 1830000, aloneOrInCombination: true,  degree: 0.60, degreeSource: "S2", income: 93600,  incomeSource: "S2" },
+      { name: "Japanese",    region: "East Asia",      population: 1390000, aloneOrInCombination: true,  degree: 0.55, degreeSource: "S5", income: 99700,  incomeSource: "S2" },
+      { name: "Pakistani",   region: "South Asia",     population: 580000,  aloneOrInCombination: false, degree: 0.59, degreeSource: "S2", income: 108100, incomeSource: "S2" },
+      { name: "Hmong",       region: "Southeast Asia", population: 330000,  aloneOrInCombination: false, degree: 0.26, degreeSource: "S2", income: 85700,  incomeSource: "S2" },
+      { name: "Bangladeshi", region: "South Asia",     population: 270000,  aloneOrInCombination: false, degree: 0.50, degreeSource: "S5", income: null,   incomeSource: null },
+      { name: "Cambodian",   region: "Southeast Asia", population: 270000,  aloneOrInCombination: false, degree: 0.22, degreeSource: "S2", income: 83200,  incomeSource: "S2" },
+      { name: "Taiwanese",   region: "East Asia",      population: 260000,  aloneOrInCombination: true,  degree: 0.83, degreeSource: "S2", income: 133300, incomeSource: "S2" },
+      { name: "Nepalese",    region: "South Asia",     population: 225000,  aloneOrInCombination: false, degree: 0.50, degreeSource: "S5", income: 94800,  incomeSource: "S2" },
+      { name: "Burmese",     region: "Southeast Asia", population: 220000,  aloneOrInCombination: false, degree: 0.23, degreeSource: "S2", income: 67600,  incomeSource: "S2" },
+      { name: "Thai",        region: "Southeast Asia", population: 195000,  aloneOrInCombination: false, degree: 0.49, degreeSource: "S2", income: null,   incomeSource: null },
+      { name: "Laotian",     region: "Southeast Asia", population: 180000,  aloneOrInCombination: false, degree: 0.18, degreeSource: "S2", income: null,   incomeSource: null,
+        missingNote: { income: "Pew reports income only by nativity, $81,900 for immigrant-headed and $72,800 for U.S.-born-headed households" } },
+      { name: "Indonesian",  region: "Southeast Asia", population: 80000,   aloneOrInCombination: false, degree: 0.53, degreeSource: "S5", income: null,   incomeSource: null },
+      { name: "Sri Lankan",  region: "South Asia",     population: 65000,   aloneOrInCombination: false, degree: 0.61, degreeSource: "S2", income: 103000, incomeSource: "S2" },
+      { name: "Mongolian",   region: "East Asia",      population: 30000,   aloneOrInCombination: false, degree: 0.69, degreeSource: "S2", income: 54300,  incomeSource: "S2" },
+      { name: "Uzbek",       region: "Central Asia",   population: 25000,   aloneOrInCombination: false, degree: null, degreeSource: null, income: null,   incomeSource: null },
+      { name: "Malaysian",   region: "Southeast Asia", population: 24000,   aloneOrInCombination: false, degree: 0.63, degreeSource: "S2", income: 94100,  incomeSource: "S2" },
+      { name: "Kazakh",      region: "Central Asia",   population: 20000,   aloneOrInCombination: false, degree: 0.69, degreeSource: "S5", income: null,   incomeSource: null },
+      { name: "Mien",        region: "Southeast Asia", population: 19000,   aloneOrInCombination: false, degree: 0.21, degreeSource: "S5", income: null,   incomeSource: null },
+      { name: "Sikh",        region: "South Asia",     population: 16000,   aloneOrInCombination: false, degree: 0.55, degreeSource: "S5", income: null,   incomeSource: null },
+      { name: "Bhutanese",   region: "South Asia",     population: 14000,   aloneOrInCombination: false, degree: 0.15, degreeSource: "S5", income: null,   incomeSource: null }
+    ]
+  },
+
+  /* ---------- Tech Jobs (ACS) tab ----------
+     Our calculation from the 2019-2023 ACS 5-year PUMS (S13).
+     share = share of civilian employed workers 16+ in computer occupations
+     pay = median wage, full-time year-round computer workers, 2023 dollars
+     Moe = 90% margin of error. Caution = estimate is less precise.
+     A missing share or pay means the estimate was too unreliable to show. */
+  techJobs: {
+ "All U.S.": {
+  "employed": 159601610,
+  "computerWorkers": 5264604,
+  "share": 0.033,
+  "shareMoe": 0.0002,
+  "shareCaution": false,
+  "pay": 104300,
+  "payMoe": 200,
+  "payCaution": false
+ },
+ "Asian American, combined": {
+  "employed": 10154787,
+  "computerWorkers": 1108618,
+  "share": 0.1092,
+  "shareMoe": 0.0009,
+  "shareCaution": false,
+  "pay": 127500,
+  "payMoe": 600,
+  "payCaution": false
+ },
+ "Bangladeshi": {
+  "employed": 109079,
+  "computerWorkers": 8429,
+  "share": 0.0773,
+  "shareMoe": 0.0075,
+  "shareCaution": false,
+  "pay": 114000,
+  "payMoe": 8400,
+  "payCaution": false
+ },
+ "Bhutanese": {
+  "employed": 9758,
+  "computerWorkers": 365
+ },
+ "Burmese": {
+  "employed": 91186,
+  "computerWorkers": 2443,
+  "share": 0.0268,
+  "shareMoe": 0.007,
+  "shareCaution": true,
+  "pay": 88100,
+  "payMoe": 25900,
+  "payCaution": true
+ },
+ "Cambodian": {
+  "employed": 141891,
+  "computerWorkers": 5422,
+  "share": 0.0382,
+  "shareMoe": 0.0051,
+  "shareCaution": false,
+  "pay": 96600,
+  "payMoe": 8100,
+  "payCaution": false
+ },
+ "Chinese": {
+  "employed": 2176144,
+  "computerWorkers": 226567,
+  "share": 0.1041,
+  "shareMoe": 0.0021,
+  "shareCaution": false,
+  "pay": 144900,
+  "payMoe": 2100,
+  "payCaution": false
+ },
+ "Filipino": {
+  "employed": 1695890,
+  "computerWorkers": 68245,
+  "share": 0.0402,
+  "shareMoe": 0.0015,
+  "shareCaution": false,
+  "pay": 102000,
+  "payMoe": 1500,
+  "payCaution": false
+ },
+ "Hmong": {
+  "employed": 154502,
+  "computerWorkers": 6294,
+  "share": 0.0407,
+  "shareMoe": 0.0058,
+  "shareCaution": false,
+  "pay": 76000,
+  "payMoe": 10000,
+  "payCaution": false
+ },
+ "Indian": {
+  "employed": 2412357,
+  "computerWorkers": 572708,
+  "share": 0.2374,
+  "shareMoe": 0.0033,
+  "shareCaution": false,
+  "pay": 130600,
+  "payMoe": 1200,
+  "payCaution": false
+ },
+ "Indonesian": {
+  "employed": 48054,
+  "computerWorkers": 2618,
+  "share": 0.0545,
+  "shareMoe": 0.0089,
+  "shareCaution": false,
+  "pay": 112300,
+  "payMoe": 13500,
+  "payCaution": false
+ },
+ "Japanese": {
+  "employed": 359635,
+  "computerWorkers": 17079,
+  "share": 0.0475,
+  "shareMoe": 0.0039,
+  "shareCaution": false,
+  "pay": 115900,
+  "payMoe": 6400,
+  "payCaution": false
+ },
+ "Kazakh": {
+  "employed": 2210,
+  "computerWorkers": 147,
+  "note": "Only counted separately starting in 2023, so the five-year sample is too small"
+ },
+ "Korean": {
+  "employed": 778228,
+  "computerWorkers": 46848,
+  "share": 0.0602,
+  "shareMoe": 0.0028,
+  "shareCaution": false,
+  "pay": 119900,
+  "payMoe": 3600,
+  "payCaution": false
+ },
+ "Laotian": {
+  "employed": 97586,
+  "computerWorkers": 3770,
+  "share": 0.0386,
+  "shareMoe": 0.0071,
+  "shareCaution": false,
+  "pay": 86900,
+  "payMoe": 9400,
+  "payCaution": false
+ },
+ "Malaysian": {
+  "employed": 13297,
+  "computerWorkers": 1280,
+  "share": 0.0963,
+  "shareMoe": 0.0251,
+  "shareCaution": true,
+  "pay": 109200,
+  "payMoe": 18400,
+  "payCaution": true
+ },
+ "Mien": {
+  "employed": 2202,
+  "computerWorkers": 113,
+  "note": "Only counted separately starting in 2023, so the five-year sample is too small"
+ },
+ "Mongolian": {
+  "employed": 12090,
+  "computerWorkers": 684,
+  "share": 0.0566,
+  "shareMoe": 0.0202,
+  "shareCaution": true
+ },
+ "Nepalese": {
+  "employed": 110335,
+  "computerWorkers": 12122,
+  "share": 0.1099,
+  "shareMoe": 0.0092,
+  "shareCaution": false,
+  "pay": 107000,
+  "payMoe": 5800,
+  "payCaution": false
+ },
+ "Pakistani": {
+  "employed": 262280,
+  "computerWorkers": 26011,
+  "share": 0.0992,
+  "shareMoe": 0.0063,
+  "shareCaution": false,
+  "pay": 118300,
+  "payMoe": 5200,
+  "payCaution": false
+ },
+ "Sikh": {
+  "employed": 1971,
+  "computerWorkers": 140,
+  "note": "Only counted separately starting in 2023, so the five-year sample is too small"
+ },
+ "Sri Lankan": {
+  "employed": 34930,
+  "computerWorkers": 3306,
+  "share": 0.0946,
+  "shareMoe": 0.0171,
+  "shareCaution": false,
+  "pay": 141100,
+  "payMoe": 23300,
+  "payCaution": true
+ },
+ "Taiwanese": {
+  "employed": 138443,
+  "computerWorkers": 15509,
+  "share": 0.112,
+  "shareMoe": 0.0093,
+  "shareCaution": false,
+  "pay": 141100,
+  "payMoe": 4600,
+  "payCaution": false
+ },
+ "Thai": {
+  "employed": 108653,
+  "computerWorkers": 4758,
+  "share": 0.0438,
+  "shareMoe": 0.0055,
+  "shareCaution": false,
+  "pay": 109600,
+  "payMoe": 10300,
+  "payCaution": false
+ },
+ "Uzbek": {
+  "employed": 2399,
+  "computerWorkers": 128,
+  "note": "Only counted separately starting in 2023, so the five-year sample is too small"
+ },
+ "Vietnamese": {
+  "employed": 999874,
+  "computerWorkers": 57608,
+  "share": 0.0576,
+  "shareMoe": 0.0026,
+  "shareCaution": false,
+  "pay": 104500,
+  "payMoe": 4400,
+  "payCaution": false
+ }
+},
+
+  /* ---------- Tech and STEM tab ---------- */
+  techAndStem: {
+    year: 2023,
+    groups: [
+      { name: "Indian",       populationShare: 0.21, stemDegreeShare: 0.50 },
+      { name: "Chinese",      populationShare: 0.22, stemDegreeShare: 0.32 },
+      { name: "Filipino",     populationShare: 0.19, stemDegreeShare: 0.02 },
+      { name: "Vietnamese",   populationShare: 0.09, stemDegreeShare: 0.02 },
+      { name: "Korean",       populationShare: 0.08, stemDegreeShare: 0.03 },
+      { name: "Japanese",     populationShare: 0.07, stemDegreeShare: 0.02 },
+      { name: "Other groups", populationShare: 0.14, stemDegreeShare: 0.09 }
+    ],
+    includingBachelors: { chineseAndIndian: 0.70, filipinoAndVietnamese: 0.11 }
+  },
+
+  /* ---------- UC Degrees tab ---------- */
+  ucDegrees: {
+ "fieldYear": "2025–26",
+ "subgroupYear": "2024–25",
+ "byField": [
+  {
+   "field": "All fields",
+   "all": 65002,
+   "asian": 24546
+  },
+  {
+   "field": "Social Sciences",
+   "all": 17625,
+   "asian": 5085
+  },
+  {
+   "field": "Public Administration",
+   "all": 365,
+   "asian": 102
+  },
+  {
+   "field": "Physical Sciences",
+   "all": 4832,
+   "asian": 1887
+  },
+  {
+   "field": "Other Professional",
+   "all": 2088,
+   "asian": 502
+  },
+  {
+   "field": "Other Health Science",
+   "all": 1379,
+   "asian": 608
+  },
+  {
+   "field": "Life Sciences",
+   "all": 11741,
+   "asian": 4901
+  },
+  {
+   "field": "Interdisciplinary",
+   "all": 4457,
+   "asian": 1917
+  },
+  {
+   "field": "Humanities",
+   "all": 3462,
+   "asian": 743
+  },
+  {
+   "field": "Engineering",
+   "all": 6263,
+   "asian": 2874
+  },
+  {
+   "field": "Education",
+   "all": 796,
+   "asian": 192
+  },
+  {
+   "field": "Computer Science",
+   "all": 5505,
+   "asian": 3228
+  },
+  {
+   "field": "Business",
+   "all": 3660,
+   "asian": 1689
+  },
+  {
+   "field": "Arts",
+   "all": 2559,
+   "asian": 737
+  },
+  {
+   "field": "Architecture",
+   "all": 270,
+   "asian": 81
+  }
+ ],
+ "bySubgroup": [
+  {
+   "name": "Chinese",
+   "degrees": 12260
+  },
+  {
+   "name": "Other Asian",
+   "degrees": 6339
+  },
+  {
+   "name": "Asian Indian",
+   "degrees": 4791
+  },
+  {
+   "name": "Vietnamese",
+   "degrees": 4174
+  },
+  {
+   "name": "Filipino",
+   "degrees": 3586
+  },
+  {
+   "name": "Korean",
+   "degrees": 2944
+  },
+  {
+   "name": "Taiwanese",
+   "degrees": 1719
+  },
+  {
+   "name": "Japanese",
+   "degrees": 1713
+  },
+  {
+   "name": "Pakistani",
+   "degrees": 660
+  },
+  {
+   "name": "Indonesian",
+   "degrees": 482
+  },
+  {
+   "name": "East Indian",
+   "degrees": 428
+  },
+  {
+   "name": "Cambodian",
+   "degrees": 349
+  },
+  {
+   "name": "Thai",
+   "degrees": 291
+  },
+  {
+   "name": "Malaysian",
+   "degrees": 207
+  },
+  {
+   "name": "Bangladeshi",
+   "degrees": 218
+  },
+  {
+   "name": "Hmong",
+   "degrees": 119
+  },
+  {
+   "name": "Laotian",
+   "degrees": 129
+  },
+  {
+   "name": "Sri Lankan",
+   "degrees": 122
+  }
+ ]
+},
+
+  /* ---------- Coverage tab ---------- */
+  coverage: [{"region": "East Asia", "name": "Han Chinese", "status": "Has U.S. data on education or income", "note": "Counted as Chinese, which does not separate ethnicities within China."}, {"region": "East Asia", "name": "Tibetan", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese or Other Asian."}, {"region": "East Asia", "name": "Mongolian", "status": "Has U.S. data on education or income", "note": "Pew reports Mongolian Americans separately."}, {"region": "East Asia", "name": "Manchu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Hui", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Uyghur", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese or Central Asian."}, {"region": "East Asia", "name": "Kazakh", "status": "Has U.S. data on education or income", "note": "AAPI Data reports a degree rate for Kazakh Americans. Census began listing Central Asians as Asian in 2020."}, {"region": "East Asia", "name": "Kyrgyz", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Central Asian or Other Asian."}, {"region": "East Asia", "name": "Korean", "status": "Has U.S. data on education or income", "note": "Reported separately by Pew and the BLS."}, {"region": "East Asia", "name": "Japanese", "status": "Has U.S. data on education or income", "note": "Reported separately by Pew and the BLS."}, {"region": "East Asia", "name": "Ainu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Japanese."}, {"region": "East Asia", "name": "Ryukyuan (Okinawan)", "status": "Counted in U.S. data, but no education or pay figures found", "note": "The Census lists Okinawan as its own group, but we found no education or pay figures."}, {"region": "East Asia", "name": "Daur", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Hezhen", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Oroqen", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Evenki", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Tujia", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Miao (Hmong)", "status": "Has U.S. data on education or income", "note": "U.S. data covers Hmong Americans, most of whom came from Laos."}, {"region": "East Asia", "name": "Yi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Zhuang", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Bai", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Dong", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Yao", "status": "Has U.S. data on education or income", "note": "U.S. data covers Mien Americans, a Yao people who came mostly from Laos."}, {"region": "East Asia", "name": "Naxi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Qiang", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "She", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Lisu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese, Burmese or Thai."}, {"region": "East Asia", "name": "Wa", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese or Burmese."}, {"region": "East Asia", "name": "Jingpo", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese or Burmese."}, {"region": "East Asia", "name": "Dai", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Hani", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Lahu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese, Burmese or Thai."}, {"region": "East Asia", "name": "Pumi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Salar", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "East Asia", "name": "Tu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Vietnamese (Kinh)", "status": "Has U.S. data on education or income", "note": "Reported separately by Pew and the BLS."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Khmer (Cambodian)", "status": "Has U.S. data on education or income", "note": "Reported as Cambodian by Pew."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Lao", "status": "Has U.S. data on education or income", "note": "Reported as Laotian by Pew."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Thai", "status": "Has U.S. data on education or income", "note": "Reported separately by Pew."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Shan", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese or Thai."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Karen", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese or Thai."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Hmong", "status": "Has U.S. data on education or income", "note": "Reported separately by Pew."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Mien (Yao)", "status": "Has U.S. data on education or income", "note": "Reported separately by Pew and AAPI Data."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Mon", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Bamar (Burmese)", "status": "Has U.S. data on education or income", "note": "Reported as Burmese by Pew."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Chin", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Kachin", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Karenni (Kayah)", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Rakhine", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Wa", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese or Chinese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Akha", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese, Thai or Laotian."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Lahu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese, Thai or Chinese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Lisu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese, Thai or Chinese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Naga", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian or Burmese."}, {"region": "Southeast Asia", "sub": "Mainland", "name": "Zomi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese or Indian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Javanese", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Sundanese", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Malay", "status": "Has U.S. data on education or income", "note": "Reported as Malaysian by Pew."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Minangkabau", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Batak", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Balinese", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Madurese", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Bugis", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Acehnese", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Dayak", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian or Malaysian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Sasak", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Toraja", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indonesian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Filipino", "status": "Has U.S. data on education or income", "note": "Reported separately by Pew and the BLS."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Tagalog", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Cebuano", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Ilocano", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Bicolano", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Kapampangan", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Waray", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Hiligaynon", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Maranao", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Tausug", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Maguindanao", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Igorot", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Lumad", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Cham", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Vietnamese or Cambodian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Tetum", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Other Asian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Iban", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Malaysian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Kadazan-Dusun", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Malaysian."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Bajau", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Malaysian or Filipino."}, {"region": "Southeast Asia", "sub": "Maritime", "name": "Peranakan", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Malaysian, Indonesian or Singaporean."}, {"region": "South Asia", "sub": "India", "name": "Punjabi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian. AAPI Data reports Sikh Americans, many of whom are Punjabi, as a separate group with a 55% degree rate.."}, {"region": "South Asia", "sub": "India", "name": "Bengali", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Gujarati", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Marathi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Tamil", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Telugu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Malayalam", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Kannada", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Odia", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Assamese", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Kashmiri", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Sindhi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Rajasthani", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Bihari", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Bhojpuri", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Maithil", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Konkani", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Dogra", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Garhwali", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Kumaoni", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Gondi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Santhal", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Bhil", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Munda", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Khasi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Garo", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Naga", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Mizo", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Meitei", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Bodo", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Tulu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "India", "name": "Kodava", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Pakistani Punjabi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Pakistani."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Pashtun", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Pakistani or Afghan."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Baloch", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Pakistani."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Sindhi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Pakistani."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Kashmiri", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Pakistani or Indian."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Hazara", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Afghan or Pakistani."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Saraiki", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Pakistani."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Brahui", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Pakistani."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Bengali (Bangladeshi)", "status": "Has U.S. data on education or income", "note": "Reported as Bangladeshi by Pew and AAPI Data."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Chakma", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Bangladeshi."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Rohingya", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Burmese or Other Asian."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Sinhalese", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Sri Lankan."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Sri Lankan Tamil", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Sri Lankan."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Vedda", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Sri Lankan."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Dhivehi (Maldivian)", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Other Asian."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Nepali", "status": "Has U.S. data on education or income", "note": "Reported as Nepalese by Pew."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Newar", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Nepalese."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Tharu", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Nepalese."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Sherpa", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Nepalese."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Gurung", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Nepalese."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Tamang", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Nepalese."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Magar", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Nepalese."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Bhutanese", "status": "Has U.S. data on education or income", "note": "Reported separately by Pew and AAPI Data. Many are Nepali-speaking refugees."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Lepcha", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Indian, Nepalese or Bhutanese."}, {"region": "South Asia", "sub": "Other South Asian populations", "name": "Dzongkha-speaking Bhutanese", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Bhutanese."}, {"region": "Central Asia", "name": "Kazakh", "status": "Has U.S. data on education or income", "note": "AAPI Data reports a degree rate for Kazakh Americans."}, {"region": "Central Asia", "name": "Uzbek", "status": "Counted in U.S. data, but no education or pay figures found", "note": "Pew counts about 25,000 Uzbek Americans, but we found no education or pay figures."}, {"region": "Central Asia", "name": "Kyrgyz", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Central Asian or Other Asian."}, {"region": "Central Asia", "name": "Turkmen", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Central Asian or Other Asian."}, {"region": "Central Asia", "name": "Tajik", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Central Asian or Other Asian."}, {"region": "Central Asia", "name": "Karakalpak", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Uzbek."}, {"region": "Central Asia", "name": "Uyghur", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Chinese or Central Asian."}, {"region": "Central Asia", "name": "Hazara", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Afghan."}, {"region": "Central Asia", "name": "Pamiri", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Tajik."}, {"region": "Central Asia", "name": "Yaghnobi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Tajik."}, {"region": "Central Asia", "name": "Dungan", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Central Asian or Chinese."}, {"region": "Central Asia", "name": "Bukharan Jewish", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Uzbek or Central Asian."}, {"region": "Central Asia", "name": "Crimean Tatar", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as No clear category."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Saudi Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Iraqi Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Syrian Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Lebanese Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Palestinian Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Jordanian Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Yemeni Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Omani Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Emirati Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Kuwaiti Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Qatari Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Arab ethnic groups", "name": "Bahraini Arab", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Persian", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Azerbaijani", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Kurdish", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Turkish", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Armenian", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Assyrian", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Aramean", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Chaldean", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Jewish", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Druze", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Yazidi", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Lur", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Gilaki", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Mazandarani", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Baloch", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Turkmen", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Mandaean", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Samaritan", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. U.S. federal standards count people from West Asia as White, and since 2024 as Middle Eastern or North African, so they never appear in Asian American data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Georgian", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Abkhaz", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Ossetian", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Circassian", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Chechen", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Ingush", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Avar", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Lezgin", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "West Asia (Middle East)", "sub": "Other West Asian ethnicities", "name": "Dagestani peoples", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. People from the Caucasus generally fall under White in U.S. federal data."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Sakha (Yakut)", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Buryat", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Tuvan", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Khakas", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Altai", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Nenets", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Evenki", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Even", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Chukchi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Koryak", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Itelmen", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Nivkh", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Yukaghir", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Dolgan", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Selkup", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Ket", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Khanty", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Mansi", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Udege", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Nanai", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Ulch", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Oroch", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Negidal", "status": "No separate U.S. research found", "note": "No research found that reports this group separately. Most likely counted as Russian origin, which U.S. data does not count as Asian."}, {"region": "North Asia (Siberia and Russian Far East)", "name": "Aleut", "status": "Not counted as Asian in U.S. data", "note": "No research found on this group as part of Asian America. In the U.S., Aleut (Unangax̂) people are counted as Alaska Native."}],
+
+  /* ---------- Group backgrounds ---------- */
+  backgrounds: [
+ {
+  "name": "Chinese",
+  "text": "Chinese immigrants were in California as early as the 1800s. The Chinese Exclusion Act of 1882 was the first major U.S. law to restrict immigration, and it shut out Chinese laborers until Congress repealed the exclusion acts in 1943. Many Chinese Americans today came on student and work visas, or are the children of people who did.",
+  "sources": [
+   "S19",
+   "S23"
+  ]
+ },
+ {
+  "name": "Indian",
+  "text": "Many Indian Americans came recently on work and student visas, and many already had a bachelor’s degree when they arrived. Since 2001, about half of all H-1B visas for skilled workers have gone to people from India, and about two-thirds of approved H-1B petitions in 2023 were for computer jobs. That pathway may help explain the high share of Indian American workers in computer jobs on this page.",
+  "sources": [
+   "S23",
+   "S22"
+  ]
+ },
+ {
+  "name": "Filipino",
+  "text": "Migration from the Philippines began after the United States annexed the islands in 1898, and it has continued in waves tied to U.S. political and military links. Health care is a major pathway. Filipinos made up more than a quarter of immigrant registered nurses in the U.S. in 2021, which may help explain why Filipino Americans have a high household income but a small share of computer jobs and advanced STEM degrees.",
+  "sources": [
+   "S17"
+  ]
+ },
+ {
+  "name": "Vietnamese",
+  "text": "Most Vietnamese Americans trace their family history to the refugee resettlement that began in 1975, the largest in U.S. history. The degree gap between generations is large. Pew reports a bachelor’s degree rate of 59% for U.S.-born Vietnamese Americans and 29% for Vietnamese immigrants.",
+  "sources": [
+   "S18",
+   "S2"
+  ]
+ },
+ {
+  "name": "Korean",
+  "text": "Korean immigration was small until the 1965 immigration law opened admission to more countries. Most Korean Americans today are immigrants who arrived after that law or their descendants.",
+  "sources": [
+   "S16"
+  ]
+ },
+ {
+  "name": "Japanese",
+  "text": "The first Japanese immigrants came in the 1800s as plantation workers in what is now Hawaii. During World War II, Executive Order 9066 led to the forced removal and incarceration of Japanese Americans living on the West Coast. Fewer Japanese immigrants have arrived in recent decades, so only about 27% of Japanese Americans are immigrants, a relatively low share.",
+  "sources": [
+   "S23",
+   "S20"
+  ]
+ },
+ {
+  "name": "Pakistani",
+  "text": "Pakistani Americans are one of the larger South Asian groups. Pew counts only people who report Pakistani origin alone, so people with Pakistani and another background are left out of these figures.",
+  "sources": [
+   "S4"
+  ]
+ },
+ {
+  "name": "Hmong",
+  "text": "Hmong Americans began arriving as refugees from Laos in the late 1900s. They are part of the Southeast Asian refugee resettlement that brought more than 1.25 million people to the U.S. between 1975 and 1994. Hmong Americans have one of the lowest bachelor’s degree rates on this page, 26%.",
+  "sources": [
+   "S23",
+   "S18",
+   "S2"
+  ]
+ },
+ {
+  "name": "Bangladeshi",
+  "text": "Pew’s fact sheets do not publish a median household income for Bangladeshi Americans, so the degree rate on this page comes from AAPI Data instead. In UC records, Bangladeshi students are counted as their own group.",
+  "sources": [
+   "S5",
+   "S14"
+  ]
+ },
+ {
+  "name": "Cambodian",
+  "text": "Most Cambodian Americans trace their family history to refugees who fled war and genocide in Cambodia in the late 1970s and 1980s. With a bachelor’s degree rate of 22%, they sit far below the combined Asian American figure.",
+  "sources": [
+   "S18",
+   "S2"
+  ]
+ },
+ {
+  "name": "Taiwanese",
+  "text": "Pew reports Taiwanese Americans separately from Chinese Americans, and people who identify as Taiwanese alone are not counted in the Chinese figures. Taiwanese Americans have the highest bachelor’s degree rate on this page, 83%.",
+  "sources": [
+   "S2",
+   "S4"
+  ]
+ },
+ {
+  "name": "Nepalese",
+  "text": "Nepalese Americans number about 225,000. Many Bhutanese refugees are ethnically Nepali and speak Nepali, so the line between the two groups in survey data depends on how people answer the question. About 11% of Nepalese American workers hold computer jobs, the same share as Asian Americans combined.",
+  "sources": [
+   "S3",
+   "S21",
+   "S13"
+  ]
+ },
+ {
+  "name": "Burmese",
+  "text": "Many Burmese Americans arrived as refugees starting in 2007. Nearly 185,000 refugees from Burma resettled in the U.S. from 2007 to 2023, mostly members of ethnic minorities such as the Chin and Karen. U.S. data only reports them as Burmese.",
+  "sources": [
+   "S23",
+   "S24"
+  ]
+ },
+ {
+  "name": "Thai",
+  "text": "Pew reports a bachelor’s degree rate for Thai Americans but no household income figure. In our Census calculation, about 4% of Thai American workers hold computer jobs.",
+  "sources": [
+   "S2",
+   "S13"
+  ]
+ },
+ {
+  "name": "Laotian",
+  "text": "Laotian Americans are part of the Southeast Asian refugee resettlement after 1975. Their bachelor’s degree rate of 18% is one of the lowest on this page, and Pew reports their income only separately for immigrant and U.S.-born households.",
+  "sources": [
+   "S18",
+   "S2"
+  ]
+ },
+ {
+  "name": "Indonesian",
+  "text": "Indonesian Americans are a small group, about 80,000 people. The census groups many distinct ethnic groups from Indonesia, such as Javanese and Sundanese, under this one name.",
+  "sources": [
+   "S3"
+  ]
+ },
+ {
+  "name": "Sri Lankan",
+  "text": "Sri Lankan Americans number about 65,000. Their sample in Census data is small, so our tech pay estimate for them has a wide margin of error.",
+  "sources": [
+   "S3",
+   "S13"
+  ]
+ },
+ {
+  "name": "Mongolian",
+  "text": "Mongolian Americans show how a high degree rate does not guarantee a high income. They have a 69% bachelor’s degree rate but the lowest household income of any group with both figures, $54,300.",
+  "sources": [
+   "S2"
+  ]
+ },
+ {
+  "name": "Uzbek",
+  "text": "Central Asians were added to the census Asian category recently, and 2023 was the first year Census microdata coded Uzbek separately. Pew counts about 25,000 Uzbek Americans but publishes no education or income figures for them.",
+  "sources": [
+   "S3",
+   "S13"
+  ]
+ },
+ {
+  "name": "Malaysian",
+  "text": "Malaysian Americans are a small group of about 24,000. Pew reports a 63% bachelor’s degree rate and a median household income of $94,100, and our tech estimates for them have wide margins of error.",
+  "sources": [
+   "S3",
+   "S2",
+   "S13"
+  ]
+ },
+ {
+  "name": "Kazakh",
+  "text": "Kazakh Americans became part of the census Asian category recently, and 2023 was the first year Census microdata coded them separately. AAPI Data reports a 69% bachelor’s degree rate.",
+  "sources": [
+   "S5",
+   "S13"
+  ]
+ },
+ {
+  "name": "Mien",
+  "text": "The Mien are a Yao people who came mostly from the highlands of Laos as refugees after 1975. They were coded separately in Census microdata for the first time in 2023, and AAPI Data reports a 21% bachelor’s degree rate.",
+  "sources": [
+   "S18",
+   "S5"
+  ]
+ },
+ {
+  "name": "Sikh",
+  "text": "Sikh is a religion rather than a country of origin. Most Sikh Americans trace their roots to Punjab in India, so in many sources they are counted as Indian. AAPI Data reports them separately, and Census microdata began coding Sikh as its own group in 2023.",
+  "sources": [
+   "S5",
+   "S13"
+  ]
+ },
+ {
+  "name": "Bhutanese",
+  "text": "The U.S. began resettling Bhutanese refugees from camps in Nepal in 2008. Many are ethnically Nepali people who were forced out of Bhutan. They have the lowest bachelor’s degree rate on this page, 15%.",
+  "sources": [
+   "S21",
+   "S5"
+  ]
+ }
+],
+
+  /* ---------- Sources tab ---------- */
+  sources: [
+    { id: "S1",  title: "Key facts about Asians in the U.S.", publisher: "Pew Research Center", year: "2025", dataYears: "2021-23 ACS; 2023 ACS tables",
+      url: "https://www.pewresearch.org/short-reads/2025/05/01/key-facts-about-asians-in-the-us/",
+      usedFor: "Overall Asian and U.S. figures, population shares of the six largest groups" },
+    { id: "S2",  title: "Fact sheets on 22 Asian origin groups", publisher: "Pew Research Center", year: "2025", dataYears: "2021-23 ACS (IPUMS)",
+      url: "https://www.pewresearch.org/collections/asians-in-the-united-states/",
+      usedFor: "Degree rates, household income and personal earnings for each group" },
+    { id: "S3",  title: "U.S. Asian population detailed tables", publisher: "Pew Research Center", year: "2025", dataYears: "2021-23 ACS (IPUMS)",
+      url: "https://docs.google.com/spreadsheets/d/15Q_pSgevd60E5NunrTqJSbyKFqg4O6Vskfv9x56JqrM/",
+      usedFor: "Population of each group" },
+    { id: "S4",  title: "Fact sheet methodology", publisher: "Pew Research Center", year: "2025", dataYears: "n/a",
+      url: "https://www.pewresearch.org/race-and-ethnicity/2025/05/01/fact-sheets-asian-americans-methodology/",
+      usedFor: "How groups are defined (alone vs. alone or in combination)" },
+    { id: "S5",  title: "Education and the Model Minority Myth (reports AAPI Data 2025 education guide)", publisher: "Annie E. Casey Foundation", year: "2025", dataYears: "ACS",
+      url: "https://www.aecf.org/blog/education-and-the-model-minority-myth",
+      usedFor: "Degree rates not found in Pew (Japanese, Kazakh, Sikh, Indonesian, Bangladeshi, Nepalese, Mien, Bhutanese)" },
+    { id: "S6",  title: "U.S. Labor Force Characteristics of Asians, Native Hawaiians, and Other Pacific Islanders", publisher: "Bureau of Labor Statistics", year: "2024", dataYears: "2023 CPS annual averages",
+      url: "https://www.bls.gov/blog/2024/u-s-labor-force-characteristics-of-asians-native-hawaiians-and-other-pacific-islanders.htm",
+      usedFor: "Unemployment and employment rates for seven Asian groups" },
+    { id: "S7",  title: "Labor force characteristics by race and ethnicity, 2021", publisher: "Bureau of Labor Statistics", year: "2022", dataYears: "2021 CPS",
+      url: "https://www.bls.gov/opub/reports/race-and-ethnicity/2021/home.htm",
+      usedFor: "Asian share of computer and math jobs and of software developers" },
+    { id: "S8",  title: "The misperception of Asian subgroup representation in STEM (Vinluan and Kraus)", publisher: "Communications Psychology", year: "2026", dataYears: "2023 CPS ASEC",
+      url: "https://www.nature.com/articles/s44271-025-00389-1",
+      usedFor: "Which Asian groups hold advanced STEM degrees" },
+    { id: "S9",  title: "STEM Jobs See Uneven Progress in Increasing Gender, Racial and Ethnic Diversity", publisher: "Pew Research Center", year: "2021", dataYears: "2019 ACS",
+      url: "https://www.pewresearch.org/science/2021/04/01/stem-jobs-see-uneven-progress-in-increasing-gender-racial-and-ethnic-diversity/",
+      usedFor: "Asian share of computer workers (combined only)" },
+    { id: "S10", title: "STEM Labor Force indicators", publisher: "National Science Board / NCSES", year: "2026", dataYears: "2023 ACS",
+      url: "https://ncses.nsf.gov/pubs/nsb20261/stem-labor",
+      usedFor: "Asian share of workers in STEM (combined only)" },
+    { id: "S11", title: "Immigrants from Asia in the United States", publisher: "Migration Policy Institute", year: "2025", dataYears: "2023 ACS",
+      url: "https://www.migrationpolicy.org/journal/spotlight/immigrants-asia-united-states",
+      usedFor: "Immigrant education by country of birth (context)" },
+    { id: "S12", title: "AAPI Data Explorer", publisher: "AAPI Data", year: "n/a", dataYears: "Various",
+      url: "https://explore.aapidata.com/",
+      usedFor: "Existing resource we compare against" },
+    { id: "S13", title: "American Community Survey Public Use Microdata Sample, 2019-2023 5-year", publisher: "U.S. Census Bureau", year: "2024", dataYears: "2019-23 ACS",
+      url: "https://www.census.gov/programs-surveys/acs/microdata.html",
+      usedFor: "Our own calculation of computer jobs and computer pay for each group" },
+    { id: "S14", title: "UC student disaggregated race and ethnicity data", publisher: "University of California Information Center", year: "2026", dataYears: "2019-20 to 2024-25",
+      url: "https://www.universityofcalifornia.edu/about-us/information-center/disaggregated-data",
+      usedFor: "UC bachelor’s degrees by detailed Asian subgroup" },
+    { id: "S15", title: "UC degrees awarded data tables", publisher: "University of California Information Center", year: "2026", dataYears: "2021-22 to 2025-26",
+      url: "https://www.universityofcalifornia.edu/about-uc/information-center/uc-degrees-awarded-data-tables",
+      usedFor: "UC bachelor’s degrees by field of study, Asian students combined" },
+    { id: "S16", title: "The Rise of Asian Americans, Chapter 1, Portrait of Asian Americans", publisher: "Pew Research Center", year: "2012", dataYears: "n/a",
+      url: "https://www.pewresearch.org/social-trends/2012/06/19/chapter-1-portrait-of-asian-americans/",
+      usedFor: "History of Asian immigration and the 1965 immigration law" },
+    { id: "S17", title: "Filipino Immigrants in the United States", publisher: "Migration Policy Institute", year: "2023", dataYears: "2021 ACS",
+      url: "https://www.migrationpolicy.org/article/filipino-immigrants-united-states-2023",
+      usedFor: "Filipino migration history and nursing" },
+    { id: "S18", title: "About SEARAC, our history", publisher: "Southeast Asia Resource Action Center", year: "n/a", dataYears: "n/a",
+      url: "https://www.searac.org/about-us/",
+      usedFor: "Southeast Asian refugee resettlement after 1975" },
+    { id: "S19", title: "Chinese Exclusion Act (1882)", publisher: "National Archives", year: "n/a", dataYears: "n/a",
+      url: "https://www.archives.gov/milestone-documents/chinese-exclusion-act",
+      usedFor: "Chinese American history" },
+    { id: "S20", title: "Executive Order 9066, Resulting in Japanese-American Incarceration (1942)", publisher: "National Archives", year: "n/a", dataYears: "n/a",
+      url: "https://www.archives.gov/milestone-documents/executive-order-9066",
+      usedFor: "Japanese American history" },
+    { id: "S21", title: "Bhutanese Refugee Health Profile", publisher: "Centers for Disease Control and Prevention", year: "n/a", dataYears: "FY 2008-2012",
+      url: "https://www.cdc.gov/immigrantrefugeehealth/profiles/bhutanese/",
+      usedFor: "Bhutanese refugee resettlement" },
+    { id: "S22", title: "Characteristics of H-1B Specialty Occupation Workers, Fiscal Year 2023", publisher: "U.S. Citizenship and Immigration Services", year: "2024", dataYears: "FY 2023",
+      url: "https://www.uscis.gov/sites/default/files/document/reports/OLA_Signed_H-1B_Characteristics_Congressional_Report_FY2023.pdf",
+      usedFor: "Share of H-1B petitions for computer jobs" },
+    { id: "S23", title: "Key facts about Asian origin groups in the U.S.", publisher: "Pew Research Center", year: "2021", dataYears: "2019 ACS",
+      url: "https://www.pewresearch.org/short-reads/2021/04/29/key-facts-about-asian-origin-groups-in-the-u-s/",
+      usedFor: "Migration paths of Indian, Chinese, Hmong, Burmese and Japanese Americans" },
+    { id: "S24", title: "Burmese Refugee Health Profile", publisher: "Minnesota Department of Health", year: "n/a", dataYears: "2007-2023",
+      url: "https://health.state.mn.us/communities/rih/coe/profiles/burmese.html",
+      usedFor: "Burmese refugee resettlement" }
+  ]
+};
+/* ======================= END OF SITE DATA ======================= */
+
+const percentFormat = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
+const percent0 = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 0 });
+const percent1 = new Intl.NumberFormat("en-US", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const dollarFormat = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const countFormat = new Intl.NumberFormat("en-US");
+
+function fmt(value, format) {
+  if (format === "dollars") return dollarFormat.format(value);
+  if (format === "count") return countFormat.format(value);
+  if (format === "percent1") return percent1.format(value);
+  return percentFormat.format(value);
+}
+function isNumber(v) { return typeof v === "number" && isFinite(v); }
+function esc(text) {
+  return String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function sourceLink(id) { return `<a href="#${id.toLowerCase()}">${esc(id)}</a>`; }
+function listText(items) {
+  if (items.length < 2) return items.join("");
+  return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+}
+function isSmall(group) { return isNumber(group.population) && group.population < SITE_DATA.smallPopulationThreshold; }
+
+/* One labeled bar row. Every cell gets an explicit grid row so the
+   dashed reference line can sit on top of the bars. */
+function barRow(rowNum, label, value, max, format, o = {}) {
+  const pct = Math.max(0, Math.min(100, (value / max) * 100));
+  const mark = o.mark ? `<span class="mark" aria-hidden="true">${o.mark}</span>` : "";
+  const srExtra = o.srExtra ? `<span class="sr-only">${o.srExtra}</span>` : "";
+  let moe = "";
+  let moeText = "";
+  if (isNumber(o.moe) && o.moe > 0) {
+    const lo = Math.max(0, (value - o.moe) / max * 100);
+    const hi = Math.min(100, (value + o.moe) / max * 100);
+    moe = `<span class="moe-bar" aria-hidden="true" style="left:${lo}%;width:${hi - lo}%"></span>`;
+    moeText = `<span class="sr-only">, plus or minus ${fmt(o.moe, format)}</span>`;
+  }
+  const labelPos = isNumber(o.moe) && o.moe > 0 ? Math.min(100, (value + o.moe) / max * 100) : pct;
+  return `
+    <div class="lab${o.reference ? " ref-lab" : ""}" style="grid-row:${rowNum}">${esc(label)}${o.labelExtra || ""}</div>
+    <div class="track" style="grid-row:${rowNum}">
+      <div class="scale">
+        <span class="bar ${o.cls || "sub"}" style="width:${pct}%"></span>${moe}
+        <span class="val" style="left:${labelPos}%">${fmt(value, format)}${moeText}${mark}${srExtra}</span>
+      </div>
+    </div>`;
+}
+function refLine(rows, fraction) {
+  return `<div class="ref" style="grid-row:1 / span ${rows}" aria-hidden="true">
+            <span class="ref-line" style="left:calc((100% - var(--valspace)) * ${fraction})"></span>
+          </div>`;
+}
+function setPressed(chart, attr, value) {
+  document.querySelectorAll(`[data-chart="${chart}"][data-${attr}]`).forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset[attr] === value));
+  });
+}
+
+/* ---------- Chart 1, subgroups vs. combined ---------- */
+const GROUP_MEASURES = {
+  degree: { key: "degree", sourceKey: "degreeSource", title: "Bachelor’s degree or higher, ages 25 and older", format: "percent", scaleMax: 1 },
+  income: { key: "income", sourceKey: "incomeSource", title: "Median household income, 2021–2023", format: "dollars", scaleMax: null }
+};
+const groupState = { measure: "degree", split: true };
+
+function renderGroupChart(announce) {
+  const m = GROUP_MEASURES[groupState.measure];
+  const sd = SITE_DATA.subgroupData;
+  const has = g => isNumber(g[m.key]);
+  const withValue = sd.groups.filter(has).slice().sort((a, b) => b[m.key] - a[m.key]);
+  const missing = sd.groups.filter(g => !has(g));
+  const max = m.scaleMax || Math.max(sd.allUS[m.key], sd.combined[m.key], ...withValue.map(g => g[m.key]));
+  const bars = document.getElementById("groups-bars");
+  bars.dataset.format = m.format;
+
+  let row = 1, html = "";
+  html += barRow(row++, sd.allUS.name, sd.allUS[m.key], max, m.format, { cls: "us", reference: true });
+  html += barRow(row++, sd.combined.name, sd.combined[m.key], max, m.format, { cls: "combined", reference: true });
+  if (groupState.split) {
+    html += `<div class="sep" style="grid-row:${row++}" aria-hidden="true"></div>`;
+    withValue.forEach(g => {
+      const small = isSmall(g);
+      const fromS5 = g[m.sourceKey] === SITE_DATA.daggerSource;
+      html += barRow(row++, g.name, g[m.key], max, m.format, {
+        cls: small ? "small" : "sub",
+        labelExtra: small ? `<span class="sr-only"> (fewer than ${countFormat.format(SITE_DATA.smallPopulationThreshold)} people)</span>` : "",
+        mark: fromS5 ? "†" : "",
+        srExtra: fromS5 ? " (from AAPI Data)" : ""
+      });
+    });
+  }
+  html += refLine(row - 1, sd.combined[m.key] / max);
+  bars.innerHTML = html;
+
+  document.getElementById("groups-title").textContent = m.title;
+  document.getElementById("groups-sub").textContent = groupState.split
+    ? `${withValue.length} subgroups from highest to lowest, with All U.S. and the combined Asian American figure at the top`
+    : "All U.S. and the combined Asian American figure, the way most reports show it";
+  document.querySelectorAll('[data-split-only="groups"]').forEach(el => { el.hidden = !groupState.split; });
+  setPressed("groups", "measure", groupState.measure);
+  setPressed("groups", "view", groupState.split ? "split" : "combined");
+
+  const notes = [];
+  const shown = groupState.split ? withValue.map(g => g[m.sourceKey]) : [];
+  const hasS5 = shown.includes(SITE_DATA.daggerSource);
+  if (hasS5) notes.push(`<span class="mark">†</span> Figure from AAPI Data, as reported by the Annie E. Casey Foundation (${sourceLink(SITE_DATA.daggerSource)}).`);
+  if (groupState.split && withValue.some(isSmall)) notes.push(`Hatched bars mark groups with fewer than ${countFormat.format(SITE_DATA.smallPopulationThreshold)} people in 2023 (${sourceLink("S3")}).`);
+  notes.push(`${hasS5 ? "Other figures are" : "Figures are"} from Pew Research Center (${groupState.split ? sourceLink("S1") + ", " + sourceLink("S2") : sourceLink("S1")}), based on 2021–2023 American Community Survey data.`);
+  if (groupState.split) {
+    const inComb = sd.groups.filter(g => g.aloneOrInCombination && has(g)).map(g => g.name);
+    notes.push(`In Pew figures, ${listText(inComb)} include people who report that origin alone or with another race or origin. All other groups include only people who report that origin alone (${sourceLink("S4")}). Chinese figures do not include people who identify as Taiwanese alone.`);
+  }
+  document.getElementById("groups-notes").innerHTML = notes.map(n => `<p>${n}</p>`).join("");
+
+  const missingEl = document.getElementById("groups-missing");
+  missingEl.innerHTML = missing.length
+    ? missing.map(g => { const n = g.missingNote && g.missingNote[m.key]; return n ? `${esc(g.name)} (${esc(n)})` : esc(g.name); }).join(", ")
+    : "Every group on this page has a figure for this measure.";
+
+  if (announce) {
+    document.getElementById("groups-status").textContent = groupState.split
+      ? `Showing ${withValue.length} subgroups for ${m.title.toLowerCase()}.`
+      : `Showing the combined Asian American figure for ${m.title.toLowerCase()}.`;
+  }
+}
+
+/* ---------- Scatter plot ---------- */
+function renderScatter() {
+  const sd = SITE_DATA.subgroupData;
+  const pts = sd.groups.filter(g => isNumber(g.degree) && isNumber(g.income));
+  const box = document.getElementById("scatter");
+  const W = Math.max(300, Math.min(box.clientWidth || 640, 900));
+  const narrow = W < 480;
+  const H = Math.round(narrow ? W * 1.1 : W * 0.7);
+  const m = { l: narrow ? 48 : 60, r: 18, t: 14, b: narrow ? 48 : 52 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const xMin = 50000, xMax = 160000, yMin = 0.1, yMax = 0.9;
+  const x = v => m.l + (v - xMin) / (xMax - xMin) * iw;
+  const y = v => m.t + (1 - (v - yMin) / (yMax - yMin)) * ih;
+
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="scatter-title scatter-desc">`;
+  s += `<desc id="scatter-desc">${esc(scatterDescription(pts))}</desc>`;
+  const xTicks = narrow ? [50000, 75000, 100000, 125000, 150000] : [50000, 70000, 90000, 110000, 130000, 150000];
+  const yTicks = [0.1, 0.3, 0.5, 0.7, 0.9];
+  xTicks.forEach(t => {
+    s += `<g class="tick" aria-hidden="true"><line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${m.t + ih}"/>
+          <text x="${x(t)}" y="${m.t + ih + 18}" text-anchor="middle">$${t / 1000}k</text></g>`;
+  });
+  yTicks.forEach(t => {
+    s += `<g class="tick" aria-hidden="true"><line x1="${m.l}" x2="${m.l + iw}" y1="${y(t)}" y2="${y(t)}"/>
+          <text x="${m.l - 8}" y="${y(t) + 4}" text-anchor="end">${t * 100}%</text></g>`;
+  });
+  s += `<g aria-hidden="true">
+          <line x1="${x(sd.combined.income)}" x2="${x(sd.combined.income)}" y1="${m.t}" y2="${m.t + ih}" stroke="#1c2330" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="${m.l}" x2="${m.l + iw}" y1="${y(sd.combined.degree)}" y2="${y(sd.combined.degree)}" stroke="#1c2330" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text class="axis-label" x="${m.l + iw / 2}" y="${H - 8}" text-anchor="middle">Median household income</text>
+          <text class="axis-label" transform="translate(14 ${m.t + ih / 2}) rotate(-90)" text-anchor="middle">Bachelor’s degree or higher</text>
+        </g>`;
+
+  // Markers
+  const placed = [];
+  const marks = [];
+  pts.forEach(g => marks.push({ name: g.name, cx: x(g.income), cy: y(g.degree), kind: "sub", pop: g.population }));
+  marks.push({ name: "Asian American, combined", cx: x(sd.combined.income), cy: y(sd.combined.degree), kind: "combined" });
+  marks.push({ name: "All U.S.", cx: x(sd.allUS.income), cy: y(sd.allUS.degree), kind: "us" });
+  s += `<g aria-hidden="true">`;
+  marks.forEach(p => {
+    placed.push({ x1: p.cx - 6, y1: p.cy - 6, x2: p.cx + 6, y2: p.cy + 6 });
+    if (p.kind === "sub") s += `<circle cx="${p.cx}" cy="${p.cy}" r="5.5" fill="#4f7cb0" stroke="#fff" stroke-width="1"/>`;
+    else if (p.kind === "combined") s += `<rect x="${p.cx - 6}" y="${p.cy - 6}" width="12" height="12" fill="#1f3d63" transform="rotate(45 ${p.cx} ${p.cy})" stroke="#fff"/>`;
+    else s += `<rect x="${p.cx - 5.5}" y="${p.cy - 5.5}" width="11" height="11" fill="#6f7887" stroke="#fff"/>`;
+  });
+  // Labels with simple collision avoidance
+  const cw = 6.6, lh = 13;
+  const offsets = [[9, 4, "start"], [-9, 4, "end"], [0, -10, "middle"], [0, 18, "middle"], [9, -7, "start"], [-9, -7, "end"], [9, 15, "start"], [-9, 15, "end"], [22, -20, "start"], [-22, -20, "end"], [22, 30, "start"], [-22, 30, "end"], [30, 4, "start"], [-30, 4, "end"]];
+  const order = marks.slice().sort((a, b) => ((a.kind === "sub") - (b.kind === "sub")) || ((b.pop || 0) - (a.pop || 0)));
+  order.forEach(p => {
+    const label = p.kind === "combined" ? (narrow ? "Asian Am." : "Asian American, combined") : p.name;
+    const w = label.length * cw;
+    for (const [dx, dy, anchor] of offsets) {
+      const tx = p.cx + dx, ty = p.cy + dy;
+      const x1 = anchor === "start" ? tx : anchor === "end" ? tx - w : tx - w / 2;
+      const r = { x1: x1 - 1, y1: ty - lh + 2, x2: x1 + w + 1, y2: ty + 3 };
+      if (r.x1 < 2 || r.x2 > W - 2 || r.y1 < 0 || r.y2 > m.t + ih) continue;
+      if (placed.some(q => !(r.x2 < q.x1 || r.x1 > q.x2 || r.y2 < q.y1 || r.y1 > q.y2))) continue;
+      placed.push(r);
+      const weight = p.kind === "sub" ? "" : ' font-weight="650"';
+      if (Math.abs(dx) > 9 || dy < -10 || dy > 18) {
+        const lx = anchor === "start" ? tx - 2 : anchor === "end" ? tx + 2 : tx;
+        const ly = dy < 0 ? ty + 2 : ty - lh + 2;
+        s += `<line x1="${p.cx}" y1="${p.cy}" x2="${lx}" y2="${ly}" stroke="#535c6b" stroke-width="1"/>`;
+      }
+      s += `<text class="pt-label" x="${tx}" y="${ty}" text-anchor="${anchor}"${weight} paint-order="stroke" stroke="#fff" stroke-width="3">${esc(label)}</text>`;
+      break;
+    }
+  });
+  s += `</g></svg>`;
+  box.innerHTML = s;
+}
+function scatterDescription(pts) {
+  const sd = SITE_DATA.subgroupData;
+  const lowBoth = pts.filter(g => g.degree < sd.combined.degree && g.income < sd.combined.income).map(g => g.name);
+  const highBoth = pts.filter(g => g.degree > sd.combined.degree && g.income > sd.combined.income).map(g => g.name);
+  return `Scatter plot of ${pts.length} subgroups. Groups above the combined Asian American figure on both measures: ${listText(highBoth)}. ` +
+    `Groups below it on both: ${listText(lowBoth)}. A table of all values follows.`;
+}
+function renderScatterTable() {
+  const sd = SITE_DATA.subgroupData;
+  const rows = sd.groups.filter(g => isNumber(g.degree) && isNumber(g.income)).slice().sort((a, b) => b.income - a.income);
+  const all = [sd.allUS, sd.combined, ...rows];
+  document.getElementById("scatter-table").innerHTML =
+    `<caption>Bachelor’s degree rate and median household income</caption>
+     <thead><tr><th scope="col">Group</th><th scope="col" class="num">Bachelor’s degree</th><th scope="col" class="num">Household income</th></tr></thead>
+     <tbody>${all.map(g => `<tr><th scope="row">${esc(g.name)}</th><td class="num">${percentFormat.format(g.degree)}</td><td class="num">${dollarFormat.format(g.income)}</td></tr>`).join("")}</tbody>`;
+  const nS5 = rows.filter(g => g.degreeSource === "S5").map(g => g.name);
+  document.getElementById("scatter-notes").innerHTML =
+    `<p>Degree rates and incomes are from Pew Research Center (${sourceLink("S1")}, ${sourceLink("S2")}), except degree rates for ${listText(nS5)}, which are from AAPI Data (${sourceLink("S5")}). Groups missing either figure are left out. Labels that would overlap are hidden, and every value is in the table.</p>`;
+}
+
+/* ---------- Tech chart ---------- */
+const TECH_MEASURES = {
+  share: { key: "share", moe: "shareMoe", caution: "shareCaution", title: "Share of workers in computer jobs, 2019–2023", format: "percent1", scaleMax: null },
+  pay:   { key: "pay", moe: "payMoe", caution: "payCaution", title: "Median pay in computer jobs, full-time workers, 2019–2023 (2023 dollars)", format: "dollars", scaleMax: null }
+};
+const techState = { measure: "share", split: true };
+
+function techGroups() {
+  const t = SITE_DATA.techJobs;
+  return Object.keys(t).filter(k => k !== "All U.S." && k !== "Asian American, combined").map(k => Object.assign({ name: k }, t[k]));
+}
+function renderTechChart(announce) {
+  const m = TECH_MEASURES[techState.measure];
+  const t = SITE_DATA.techJobs;
+  const us = t["All U.S."], comb = t["Asian American, combined"];
+  const groups = techGroups();
+  const withValue = groups.filter(g => isNumber(g[m.key])).sort((a, b) => b[m.key] - a[m.key]);
+  const missing = groups.filter(g => !isNumber(g[m.key]));
+  const vals = [us[m.key], comb[m.key]];
+  if (techState.split) withValue.forEach(g => vals.push(g[m.key] + (g[m.moe] || 0)));
+  const max = Math.max(...vals) * 1.02;
+  const bars = document.getElementById("tech-bars");
+  bars.dataset.format = m.format;
+
+  let row = 1, html = "";
+  html += barRow(row++, "All U.S.", us[m.key], max, m.format, { cls: "us", reference: true });
+  html += barRow(row++, "Asian American, combined", comb[m.key], max, m.format, { cls: "combined", reference: true });
+  if (techState.split) {
+    html += `<div class="sep" style="grid-row:${row++}" aria-hidden="true"></div>`;
+    withValue.forEach(g => {
+      html += barRow(row++, g.name, g[m.key], max, m.format, {
+        cls: "sub", moe: g[m.moe],
+        mark: g[m.caution] ? "*" : "",
+        srExtra: g[m.caution] ? " (less precise estimate)" : ""
+      });
+    });
+  }
+  html += refLine(row - 1, comb[m.key] / max);
+  bars.innerHTML = html;
+
+  document.getElementById("tech-title").textContent = m.title;
+  document.getElementById("tech-sub").textContent = techState.split
+    ? `${withValue.length} subgroups from highest to lowest, with All U.S. and the combined Asian American figure at the top`
+    : "All U.S. and the combined Asian American figure, the way most reports show it";
+  document.querySelectorAll('[data-split-only="tech"]').forEach(el => { el.hidden = !techState.split; });
+  setPressed("tech", "measure", techState.measure);
+  setPressed("tech", "view", techState.split ? "split" : "combined");
+
+  const notes = [];
+  if (techState.split && withValue.some(g => g[m.caution])) notes.push(`<span class="mark">*</span> Less precise estimate. The margin of error is more than 15% of the ${m.key === "share" ? "share" : "pay figure"} (or more than 10% for pay).`);
+  notes.push(`Our calculation from the 2019–2023 American Community Survey microdata (${sourceLink("S13")}). Subgroups count people who reported one Asian group only, and the combined figure counts everyone who reported Asian as their only race. See the method note below the next chart.`);
+  if (m.key === "share") notes.push(`For comparison, published figures put Asian workers at about 20% of U.S. computer workers in 2019 (${sourceLink("S9")}). Our data gives ${percent0.format(comb.computerWorkers / us.computerWorkers)} for 2019–2023.`);
+  document.getElementById("tech-notes").innerHTML = notes.map(n => `<p>${n}</p>`).join("");
+  const byNote = {};
+  missing.forEach(g => { const n = g.note || (isNumber(g.share) ? "too few full-time computer workers in the sample for a reliable pay figure" : "too few people in the sample for a reliable estimate"); (byNote[n] = byNote[n] || []).push(g.name); });
+  document.getElementById("tech-missing").innerHTML = missing.length
+    ? Object.entries(byNote).map(([n, names]) => `${esc(listText(names))}, ${esc(n.charAt(0).toLowerCase() + n.slice(1))}.`).join(" ")
+    : "Every group has a reliable figure for this measure.";
+  if (announce) {
+    document.getElementById("tech-status").textContent = techState.split
+      ? `Showing ${withValue.length} subgroups for ${m.title.toLowerCase()}.`
+      : `Showing the combined Asian American figure for ${m.title.toLowerCase()}.`;
+  }
+}
+
+/* Pair chart helper, used for tech shares and STEM degrees */
+function renderPairs(id, rows, labelA, labelB) {
+  const max = Math.max(...rows.flatMap(r => [r.a, r.b]));
+  document.getElementById(id).innerHTML = rows.map(r => {
+    const aPct = r.a / max * 100, bPct = r.b / max * 100;
+    return `
+      <div class="lab">${esc(r.name)}</div>
+      <div class="track">
+        <div class="scale"><span class="bar pop" style="width:${aPct}%"></span>
+          <span class="val" style="left:${aPct}%"><span class="sr-only">${labelA} </span>${percent0.format(r.a)}</span></div>
+        <div class="scale"><span class="bar stem" style="width:${bPct}%"></span>
+          <span class="val" style="left:${bPct}%"><span class="sr-only">${labelB} </span>${percent0.format(r.b)}</span></div>
+      </div>`;
+  }).join("");
+}
+function renderTechShare() {
+  const t = SITE_DATA.techJobs;
+  const comb = t["Asian American, combined"];
+  const big = ["Indian", "Chinese", "Filipino", "Vietnamese", "Korean", "Japanese"];
+  const rows = big.map(n => ({ name: n, a: t[n].employed / comb.employed, b: t[n].computerWorkers / comb.computerWorkers }));
+  const other = { name: "Other groups", a: 1 - rows.reduce((s, r) => s + r.a, 0), b: 1 - rows.reduce((s, r) => s + r.b, 0) };
+  rows.push(other);
+  renderPairs("techshare-bars", rows, "Share of employed Asian Americans", "Share of Asian Americans in computer jobs");
+  const ind = rows[0], fil = rows[2];
+  document.getElementById("techshare-notes").innerHTML =
+    `<p>Indian Americans are ${percent0.format(ind.a)} of employed Asian Americans but ${percent0.format(ind.b)} of Asian Americans in computer jobs. Filipino Americans are ${percent0.format(fil.a)} of employed Asian Americans and ${percent0.format(fil.b)} of those in computer jobs.</p>
+     <p>“Other groups” is everyone outside the six largest groups, including people who reported more than one Asian group. Our calculation from 2019–2023 Census microdata (${sourceLink("S13")}).</p>`;
+}
+function renderStem() {
+  const rows = SITE_DATA.techAndStem.groups.map(g => ({ name: g.name, a: g.populationShare, b: g.stemDegreeShare }));
+  renderPairs("stem-bars", rows, "Population share", "Advanced STEM degree share");
+}
+
+/* ---------- UC charts ---------- */
+function renderUC() {
+  const uc = SITE_DATA.ucDegrees;
+  const d = uc.byField;
+  const all = d.find(r => r.field === "All fields");
+  const rows = d.filter(r => r.field !== "All fields").map(r => Object.assign({ share: r.asian / r.all }, r)).sort((a, b) => b.share - a.share);
+  const allShare = all.asian / all.all;
+  let row = 1, html = "";
+  html += barRow(row++, "All fields", allShare, 1, "percent1", { cls: "combined", reference: true });
+  html += `<div class="sep" style="grid-row:${row++}" aria-hidden="true"></div>`;
+  rows.forEach(r => { html += barRow(row++, r.field, r.share, 1, "percent1", { cls: "sub" }); });
+  html += refLine(row - 1, allShare);
+  const el = document.getElementById("ucdisc-bars");
+  el.dataset.format = "percent";
+  el.innerHTML = html;
+  document.getElementById("ucdisc-title").textContent = `Asian American students’ share of UC bachelor’s degrees, ${uc.fieldYear}`;
+  const cs = d.find(r => r.field === "Computer Science"), en = d.find(r => r.field === "Engineering");
+  document.getElementById("ucdisc-notes").innerHTML =
+    `<p>Asian American students earned ${countFormat.format(cs.asian)} of the ${countFormat.format(cs.all)} UC computer science bachelor’s degrees in ${uc.fieldYear} (${percent0.format(cs.asian / cs.all)}), and ${percent0.format(en.asian / en.all)} of engineering degrees, compared with ${percent0.format(allShare)} of all bachelor’s degrees. UC reports this only for Asian students combined (${sourceLink("S15")}).</p>
+     <p>Shares use all UC bachelor’s degrees as the base, including international students, who UC counts in their own category rather than by race.</p>`;
+
+  const sub = uc.bySubgroup.slice().sort((a, b) => b.degrees - a.degrees);
+  const max = Math.max(...sub.map(r => r.degrees));
+  const cal = document.getElementById("ucsub-bars");
+  cal.innerHTML = sub.map((r, i) => barRow(i + 1, r.name, r.degrees, max, "count", { cls: r.name === "Other Asian" ? "small" : "sub" })).join("");
+  document.getElementById("ucsub-title").textContent = `UC bachelor’s degrees by Asian subgroup, ${uc.subgroupYear}`;
+  const oth = sub.find(r => r.name === "Other Asian");
+  const notListed = SITE_DATA.subgroupData.groups.map(g => g.name).filter(n => !sub.some(r => r.name === n || (n === "Indian" && r.name === "Asian Indian")));
+  document.getElementById("ucsub-notes").innerHTML =
+    `<p>The hatched Other Asian bar, ${countFormat.format(oth.degrees)} degrees, is the second-largest Asian category at UC. UC has no separate category for ${listText(notListed)}, so students from those groups are counted as Other Asian (${sourceLink("S14")}).</p>
+     <p>East Indian is an older UC category that was replaced by Asian Indian and Pakistani in 2010. Students keep the category they chose when they applied. UC hides counts under 5.</p>`;
+}
+
+/* ---------- Takeaways and filled-in numbers ---------- */
+function fillText() {
+  const sd = SITE_DATA.subgroupData;
+  const t = SITE_DATA.techAndStem;
+  const tj = SITE_DATA.techJobs;
+  const ext = (rows, key) => rows.filter(g => isNumber(g[key])).reduce((acc, g) => ({
+    low: !acc.low || g[key] < acc.low[key] ? g : acc.low,
+    high: !acc.high || g[key] > acc.high[key] ? g : acc.high }), {});
+  const degree = ext(sd.groups, "degree"), income = ext(sd.groups, "income");
+  const tech = ext(techGroups(), "share");
+  const other = t.groups.find(g => g.name === "Other groups");
+  const values = {
+    lastUpdated: SITE_DATA.lastUpdated,
+    threshold: countFormat.format(SITE_DATA.smallPopulationThreshold),
+    stemYear: String(t.year),
+    bachChineseIndian: percent0.format(t.includingBachelors.chineseAndIndian),
+    bachFilipinoVietnamese: percent0.format(t.includingBachelors.filipinoAndVietnamese),
+    otherPopShare: other ? percent0.format(other.populationShare) : "",
+    degreeLow: `${percent0.format(degree.low.degree)} for ${degree.low.name} Americans`,
+    degreeHigh: `${percent0.format(degree.high.degree)} for ${degree.high.name} Americans`,
+    degreeCombined: percent0.format(sd.combined.degree),
+    incomeLow: `${dollarFormat.format(income.low.income)} for ${income.low.name} American households`,
+    incomeHigh: `${dollarFormat.format(income.high.income)} for ${income.high.name} American households`,
+    incomeCombined: dollarFormat.format(sd.combined.income),
+    techLow: `${percent1.format(tech.low.share)} for ${tech.low.name} Americans`,
+    techHigh: `${percent1.format(tech.high.share)} for ${tech.high.name} Americans`,
+    techCombined: percent1.format(tj["Asian American, combined"].share),
+    coverageTotal: String(SITE_DATA.coverage.length),
+    coverageUnique: String(new Set(SITE_DATA.coverage.map(r => r.name)).size)
+  };
+  document.querySelectorAll("[data-fill]").forEach(el => {
+    const v = values[el.dataset.fill];
+    if (v !== undefined) el.textContent = v;
+  });
+
+  const comb = tj["Asian American, combined"], us = tj["All U.S."];
+  const fil = tj["Filipino"], ind = tj["Indian"];
+  const cs = SITE_DATA.ucDegrees.byField.find(r => r.field === "Computer Science");
+  const items = [
+    `Bachelor’s degree rates range from ${values.degreeLow} to ${values.degreeHigh}. The combined Asian American rate, ${values.degreeCombined}, is within three percentage points of just ${sd.groups.filter(g => isNumber(g.degree) && Math.abs(g.degree - sd.combined.degree) <= 0.0301).length} of the ${sd.groups.filter(g => isNumber(g.degree)).length} groups (${sourceLink("S1")}, ${sourceLink("S2")}, ${sourceLink("S5")}).`,
+    `About ${percent0.format(comb.share)} of Asian American workers hold computer jobs, compared with ${percent1.format(us.share)} of all U.S. workers. But that ranges from ${values.techLow} to ${values.techHigh} (${sourceLink("S13")}).`,
+    `Filipino Americans are the third-largest Asian group, yet only ${percent1.format(fil.share)} of Filipino American workers are in computer jobs, close to the U.S. rate and far below the ${percent1.format(ind.share)} for Indian Americans (${sourceLink("S13")}).`,
+    `Southeast Asian groups with refugee histories, such as Hmong, Cambodian, Laotian and Burmese Americans, have degree rates and tech shares well below the combined figure (${sourceLink("S2")}, ${sourceLink("S13")}).`,
+    `Asian American students earned ${percent0.format(cs.asian / cs.all)} of UC computer science bachelor’s degrees in ${SITE_DATA.ucDegrees.fieldYear}, but UC does not report which subgroups those students belong to (${sourceLink("S14")}, ${sourceLink("S15")}).`
+  ];
+  document.getElementById("takeaways").innerHTML = items.map(i => `<li>${i}</li>`).join("");
+}
+
+/* ---------- Backgrounds ---------- */
+function renderBios() {
+  const order = SITE_DATA.subgroupData.groups.map(g => g.name);
+  const bios = SITE_DATA.backgrounds.slice().sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  document.getElementById("bios").innerHTML = bios.map(b => `
+    <details class="bio">
+      <summary>${esc(b.name)} Americans</summary>
+      <p>${esc(b.text)}</p>
+      <p class="bio-src">Sources ${b.sources.map(sourceLink).join(", ")}</p>
+    </details>`).join("");
+}
+
+/* ---------- Coverage guide ---------- */
+const STATUS = {
+  "Has U.S. data on education or income": { cls: "st-has", short: "Has data" },
+  "Counted in U.S. data, but no education or pay figures found": { cls: "st-counted", short: "Counted, no figures" },
+  "No separate U.S. research found": { cls: "st-none", short: "No separate data" },
+  "Not counted as Asian in U.S. data": { cls: "st-not", short: "Not counted as Asian" }
+};
+function initCoverage() {
+  const cov = SITE_DATA.coverage;
+  const regions = [...new Set(cov.map(r => r.region))];
+  const statuses = Object.keys(STATUS);
+  document.getElementById("cov-region").innerHTML = `<option value="">All regions</option>` + regions.map(r => `<option>${esc(r)}</option>`).join("");
+  document.getElementById("cov-status").innerHTML = `<option value="">Any result</option>` + statuses.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+  document.getElementById("coverage-stats").innerHTML = statuses.map(s => {
+    const n = cov.filter(r => r.status === s).length;
+    return `<li><strong>${n}</strong><span>${esc(s)}</span></li>`;
+  }).join("");
+  ["cov-search", "cov-region", "cov-status"].forEach(id => document.getElementById(id).addEventListener("input", renderCoverage));
+  renderCoverage();
+}
+function renderCoverage() {
+  const q = document.getElementById("cov-search").value.trim().toLowerCase();
+  const region = document.getElementById("cov-region").value;
+  const status = document.getElementById("cov-status").value;
+  const rows = SITE_DATA.coverage.filter(r =>
+    (!q || r.name.toLowerCase().includes(q) || (r.note || "").toLowerCase().includes(q)) &&
+    (!region || r.region === region) && (!status || r.status === status));
+  document.getElementById("cov-body").innerHTML = rows.length ? rows.map(r => {
+    const st = STATUS[r.status] || { cls: "st-none", short: r.status };
+    return `<tr><th scope="row">${esc(r.name)}</th><td>${esc(r.region)}${r.sub ? `<br><span class="srcs">${esc(r.sub)}</span>` : ""}</td>
+      <td><span class="status ${st.cls}">${esc(st.short)}</span></td><td>${esc((r.note || "").replace(/\.\.$/, "."))}</td></tr>`;
+  }).join("") : `<tr><td colspan="4">No groups match these filters.</td></tr>`;
+  document.getElementById("cov-count").textContent = `Showing ${rows.length} of ${SITE_DATA.coverage.length} entries.`;
+}
+
+/* ---------- Full data table ---------- */
+const tableState = { key: "population", dir: -1 };
+function dataRows() {
+  const sd = SITE_DATA.subgroupData, tj = SITE_DATA.techJobs, uc = SITE_DATA.ucDegrees.bySubgroup;
+  const ucFor = n => { const r = uc.find(u => u.name === n || (n === "Indian" && u.name === "Asian Indian")); return r ? r.degrees : null; };
+  const rows = sd.groups.map(g => {
+    const t = tj[g.name] || {};
+    return { name: g.name, region: g.region, population: g.population, degree: g.degree, degreeSource: g.degreeSource,
+      income: g.income, incomeSource: g.incomeSource, share: t.share, shareMoe: t.shareMoe, pay: t.pay, payMoe: t.payMoe, uc: ucFor(g.name) };
+  });
+  const c = tj["Asian American, combined"], u = tj["All U.S."];
+  const refs = [
+    { name: "All U.S.", region: "", population: null, degree: sd.allUS.degree, degreeSource: "S1", income: sd.allUS.income, incomeSource: "S1", share: u.share, shareMoe: u.shareMoe, pay: u.pay, payMoe: u.payMoe, uc: null, ref: true },
+    { name: "Asian American, combined", region: "", population: sd.combined.population, degree: sd.combined.degree, degreeSource: "S1", income: sd.combined.income, incomeSource: "S1", share: c.share, shareMoe: c.shareMoe, pay: c.pay, payMoe: c.payMoe, uc: 30932, ref: true }
+  ];
+  return { refs, rows };
+}
+const COLS = [
+  { key: "name", label: "Group", type: "text" },
+  { key: "region", label: "Region", type: "text" },
+  { key: "population", label: "Population, 2023", type: "num" },
+  { key: "degree", label: "Bachelor’s degree", type: "num" },
+  { key: "income", label: "Household income", type: "num" },
+  { key: "share", label: "In computer jobs", type: "num" },
+  { key: "pay", label: "Computer job pay", type: "num" },
+  { key: "uc", label: "UC bachelor’s degrees", type: "num" }
+];
+function cell(r, key) {
+  const dash = `<span aria-hidden="true">–</span><span class="sr-only">no figure</span>`;
+  switch (key) {
+    case "population": return isNumber(r.population) ? countFormat.format(r.population) + (r.ref ? "" : ` <span class="srcs">${sourceLink("S3")}</span>`) : dash;
+    case "degree": return isNumber(r.degree) ? `${percent0.format(r.degree)} <span class="srcs">${sourceLink(r.degreeSource)}</span>` : dash;
+    case "income": return isNumber(r.income) ? `${dollarFormat.format(r.income)} <span class="srcs">${sourceLink(r.incomeSource)}</span>` : dash;
+    case "share": return isNumber(r.share) ? `${percent1.format(r.share)} <span class="srcs">±${percent1.format(r.shareMoe)}</span>` : dash;
+    case "pay": return isNumber(r.pay) ? `${dollarFormat.format(r.pay)} <span class="srcs">±${dollarFormat.format(r.payMoe)}</span>` : dash;
+    case "uc": return isNumber(r.uc) ? countFormat.format(r.uc) : dash;
+    default: return esc(r[key] || "");
+  }
+}
+function renderDataTable() {
+  const table = document.getElementById("data-table");
+  const { refs, rows } = dataRows();
+  const k = tableState.key, dir = tableState.dir;
+  rows.sort((a, b) => {
+    const av = a[k], bv = b[k];
+    if (typeof av === "string" || typeof bv === "string") return dir * String(av || "").localeCompare(String(bv || ""));
+    const an = isNumber(av), bn = isNumber(bv);
+    if (!an && !bn) return 0; if (!an) return 1; if (!bn) return -1;
+    return dir * (av - bv);
+  });
+  table.tHead.innerHTML = `<tr>${COLS.map(c => {
+    const sorted = c.key === k;
+    const aria = sorted ? (dir === 1 ? "ascending" : "descending") : "none";
+    return `<th scope="col" class="${c.type === "num" ? "num" : ""}" aria-sort="${aria}"><button type="button" class="sort-btn" data-sort="${c.key}">${esc(c.label)}<span class="sort-ind" aria-hidden="true">${sorted ? (dir === 1 ? "▲" : "▼") : "↕"}</span></button></th>`;
+  }).join("")}</tr>`;
+  const rowHtml = r => `<tr>${COLS.map((c, i) => i === 0
+    ? `<th scope="row">${esc(r.name)}</th>`
+    : `<td class="${c.type === "num" ? "num" : ""}">${cell(r, c.key)}</td>`).join("")}</tr>`;
+  table.tBodies[0].innerHTML = refs.map(rowHtml).join("") + rows.map(rowHtml).join("");
+  table.tHead.querySelectorAll("[data-sort]").forEach(btn => btn.addEventListener("click", () => {
+    const key = btn.dataset.sort;
+    tableState.dir = tableState.key === key ? -tableState.dir : (COLS.find(c => c.key === key).type === "text" ? 1 : -1);
+    tableState.key = key;
+    renderDataTable();
+    table.tHead.querySelector(`[data-sort="${key}"]`).focus();
+  }));
+}
+
+/* ---------- Sources ---------- */
+function renderSources() {
+  document.getElementById("source-list").innerHTML = SITE_DATA.sources.map(s => {
+    let meta = esc(s.publisher) + (s.year && s.year !== "n/a" ? `, ${esc(s.year)}` : "") + ".";
+    if (s.dataYears && s.dataYears !== "n/a") meta += ` Data years ${esc(s.dataYears.replace(/(\d{4})-(\d{2,4})/g, "$1–$2"))}.`;
+    return `
+      <li id="${s.id.toLowerCase()}">
+        <span class="sid">${esc(s.id)}</span>
+        <div>
+          <a class="src-title" href="${esc(s.url)}">${esc(s.title)}</a>
+          <span class="src-meta">${meta}</span>
+          <span class="src-use">${esc(s.usedFor)}</span>
+        </div>
+      </li>`;
+  }).join("");
+}
+
+/* ---------- Controls ---------- */
+document.querySelectorAll("[data-chart]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const st = btn.dataset.chart === "groups" ? groupState : techState;
+    if (btn.dataset.measure) st.measure = btn.dataset.measure;
+    if (btn.dataset.view) st.split = btn.dataset.view === "split";
+    btn.dataset.chart === "groups" ? renderGroupChart(true) : renderTechChart(true);
+  });
+});
+let resizeTimer;
+let lastWidth = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const w = document.getElementById("scatter").clientWidth;
+    if (Math.abs(w - lastWidth) > 20) { lastWidth = w; renderScatter(); }
+  }, 150);
+});
+
+fillText();
+renderGroupChart(false);
+renderScatter();
+lastWidth = document.getElementById("scatter").clientWidth;
+renderScatterTable();
+renderTechChart(false);
+renderTechShare();
+renderStem();
+renderUC();
+renderBios();
+initCoverage();
+renderDataTable();
+renderSources();
+</script>
+</body>
+</html>
